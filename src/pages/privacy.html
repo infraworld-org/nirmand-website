@@ -46,9 +46,14 @@
   <li>The AI previews and Final Look images created from them.</li>
 </ul>
 <h3>Payments</h3>
+<p>Bricks and Pro are paid for in one of two ways: through Google Play, in the Nirmand app for Android, or through Razorpay, on our checkout pages.</p>
 <ul>
-  <li>What you bought, for which project, the amount, the date, and the Razorpay order and payment IDs.</li>
-  <li>Razorpay collects your payment details (card, UPI, net banking or wallet) directly. We never see your card number, CVV, UPI PIN or banking password.</li>
+  <li>For every purchase: what you bought, for which project, the amount and the date.</li>
+  <li><b>Paid through Razorpay:</b> the Razorpay order and payment IDs. Razorpay collects your payment details (card, UPI, net banking or wallet) directly. We never see your card number, CVV, UPI PIN or banking password.</li>
+  <li><b>Paid through Google Play:</b> the Google Play order ID (it starts with “GPA.”), the purchase token that Google Play gives the app for that purchase, and whether the purchase is pending, completed, cancelled or refunded. If Google Play refunds or reverses a purchase, we also keep when that happened and Google Play's codes for who started it and why.</li>
+  <li>To match a Google Play purchase to your account and project, the app gives Google Play a one-way code made from your Nirmand account and a random ID for that purchase, never your name, phone number or email. We keep that code, with which project and product the purchase was for.</li>
+  <li>Google Play collects your payment details directly, and Google handles them under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. We never see your card number, UPI PIN or banking password, and we keep no card, UPI or bank details for Google Play purchases.</li>
+  <li>A security log of unusual purchase activity, such as a Google Play purchase reported from a different Nirmand account on the same phone, many purchase attempts in a short time, or repeated refunds. It never includes purchase tokens, email addresses or phone numbers.</li>
 </ul>
 <h3>Search and voice search</h3>
 <p>When you search for products in the app, what you type, or the text of what you say, is sent to our servers to find matching results. We do not keep a history of your searches. Like any request to our servers, a search can appear in our technical logs and in crash reports.</p>
@@ -79,7 +84,7 @@
     <tr><td>Create AI previews and Final Look images</td><td>Room photos, the products you choose</td></tr>
     <tr><td>Show products, prices and shops for your city</td><td>City or location</td></tr>
     <tr><td>Personalise the products and promotions we show you, including sponsored promotions from brands, improve our catalogue, and understand which products and brands people look at</td><td>Products and promotions you view or tap, the space and surface, your city</td></tr>
-    <tr><td>Take payments, add Bricks or Pro to the right project, fix failed payments, and keep accounts as the law requires</td><td>Payment records</td></tr>
+    <tr><td>Take payments, add Bricks or Pro to the right project, fix failed payments, handle refunds, stop payment fraud, and keep accounts as the law requires</td><td>Payment records, the purchase security log</td></tr>
     <tr><td>Send messages you would expect: OTPs, “your preview is ready”, a family member's reply, payment confirmations</td><td>Mobile number, push-notification token, email</td></tr>
     <tr><td>Send updates and city news on WhatsApp, only if you agree</td><td>Mobile number</td></tr>
     <tr><td>Fix crashes and improve the app</td><td>Crash reports, device data</td></tr>
@@ -107,6 +112,7 @@
     <tr><td>OpenAI</td><td>AI image generation for previews</td><td>Room photos and product images</td></tr>
     <tr><td>fal.ai</td><td>Running AI models that find walls, floors and other surfaces in room photos, and create previews</td><td>Room photos and product images</td></tr>
     <tr><td>Razorpay</td><td>Payments</td><td>Order and payment details</td></tr>
+    <tr><td>Google Play</td><td>Payments for Bricks and Pro bought in the Nirmand app for Android</td><td>Order and payment details, the one-way code for your account</td></tr>
     <tr><td>SMS and messaging providers</td><td>Sending OTPs and messages</td><td>Mobile number, message content</td></tr>
     <tr><td>Sentry</td><td>Crash reports</td><td>Device data, crash details</td></tr>
     <tr><td>Expo</td><td>App updates and push notifications</td><td>Push-notification token, device data</td></tr>
