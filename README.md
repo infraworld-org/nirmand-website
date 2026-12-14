@@ -28,8 +28,8 @@ proxy.ts              the /buy redirect, run at the edge (Vercel Routing Middlew
 **A company fact (CIN, address, email, phone, WhatsApp number):** change the value in
 `site.config.json` and push. Every page uses the one email address in `company.email`. Lines
 with an empty value stay hidden, so the site never shows "to be added". The build prints which
-required facts are still missing. A WhatsApp number is optional: when it is filled, the early
-access buttons and the help, contact and refund pages also offer WhatsApp.
+required facts are still missing. A WhatsApp number is optional: when it is filled, the help,
+contact and refund pages also offer WhatsApp.
 
 **The Grievance Officer:** `grievance_officer.name` and `grievance_officer.designation` in
 `site.config.json`. The grievance and privacy pages show them with the company email and phone.
@@ -44,6 +44,15 @@ help and the policies all read from there. Keep it the same as the app's `app_co
 
 **A new page:** copy any file in `src/pages/`, change the `<!--page {…} -->` header at the top
 (slug, title, description), write the body, and link it from `src/partials/footer.html`.
+
+**Google Play links:** `app.android_url` in `site.config.json` is the one Play listing. The build
+adds `&referrer=utm_source%3Dwebsite%26utm_medium%3D<place>` per place (`{{app.play.hero}}`,
+`getapp`, `download`, `footer`, `nav`, `pricing`) and draws the `/download` QR code
+(`/assets/img/qr-google-play.svg`, via `scripts/vendor/qrcode-generator.mjs`; no outside service).
+The badge is Google's official artwork, `assets/img/google-play-badge.png`, unchanged.
+Short links in `vercel.json`: `/download/android` (WhatsApp, SMS) and `/d/<city>` (Nirmand News,
+`utm_source=instagram`, `utm_medium=news_page`, `utm_campaign=<city>`). The build fails if either
+stops pointing at `app.android_url`.
 
 ## Template syntax
 

@@ -20,6 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import qrcode from './vendor/qrcode-generator.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
@@ -80,7 +81,7 @@ function buildContext() {
       incorporated_human: c.incorporated ? human(c.incorporated) : '',
     },
     social: cfg.social,
-    app: cfg.app,
+    app: { ...cfg.app, play: playLinks(cfg.app.android_url) },
     buy: cfg.buy,
     data_location: cfg.data_location,
     grievance_officer: cfg.grievance_officer || {},
@@ -101,6 +102,33 @@ function buildContext() {
     build: { date: iso(today), year: String(today.getUTCFullYear()) },
     org_jsonld: orgJsonLd(c, o, officeComplete),
   };
+}
+
+// Google Play links. One listing (app.android_url); only utm_medium changes with the place on the
+// site the link sits in, so Play Console shows which button people used. No tracking script.
+const PLAY_PLACES = ['hero', 'getapp', 'download', 'footer', 'nav', 'pricing'];
+const playReferrer = (medium) => encodeURIComponent(`utm_source=website&utm_medium=${medium}`);
+function playLinks(base) {
+  if (!/^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+$/.test(base || '')) {
+    errors.push(`site.config.json: app.android_url must be https://play.google.com/store/apps/details?id=<package> (is ${JSON.stringify(base || '')})`);
+    return {};
+  }
+  return Object.fromEntries(PLAY_PLACES.map((m) => [m, `${base}&referrer=${playReferrer(m)}`]));
+}
+
+/** QR code as a crisp SVG (dark modules on white, 4-module quiet zone), drawn at build time. */
+function qrSvg(text) {
+  const qr = qrcode(0, 'M');
+  qr.addData(text, 'Byte');
+  qr.make();
+  const n = qr.getModuleCount();
+  const q = 4;
+  let d = '';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`;
+  }
+  const size = n + 2 * q;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size * 6}" height="${size * 6}" shape-rendering="crispEdges"><title>Nirmand on Google Play</title><rect width="${size}" height="${size}" fill="#fff"/><path fill="#000" d="${d}"/></svg>\n`;
 }
 
 function orgJsonLd(c, o, officeComplete) {
@@ -280,6 +308,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'static'))) fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
+// The /download QR code opens the same Play link as the badge on that page.
+if (ctx.app.play.download) fs.writeFileSync(path.join(OUT, 'assets', 'img', 'qr-google-play.svg'), qrSvg(ctx.app.play.download));
 
 const pages = []; // {slug, file, html, meta}
 
@@ -305,6 +335,16 @@ const APP_PAGES = new Set((appRule?.source.match(/^\/:slug\(([\w|-]+)\)$/)?.[1] 
 if (!APP_PAGES.size) errors.push('vercel.json: the ?app=1 redirect (source "/:slug(privacy|terms|...)") is missing');
 if (appRule && appRule.destination !== '/in-app/:slug') errors.push('vercel.json: the ?app=1 redirect must go to /in-app/:slug');
 const inAppUnlinked = new Set();
+
+// Short links to Google Play (vercel.json): /download/android for WhatsApp and SMS, /d/:city for
+// Nirmand News posts. Both must go to the one listing in app.android_url.
+for (const src of ['/download/android', '/d/:city']) {
+  const rule = (vercelJson.redirects || []).find((r) => r.source === src || r.source.startsWith(`${src}(`));
+  if (!rule) errors.push(`vercel.json: the redirect ${src} → Google Play is missing`);
+  else if (!cfg.app.android_url || !rule.destination.startsWith(`${cfg.app.android_url}&referrer=`)) {
+    errors.push(`vercel.json: ${rule.source} must go to ${cfg.app.android_url}&referrer=…`);
+  }
+}
 
 // Links inside an in-app page: a page on the list stays a link (to its in-app copy, ?app=1
 // kept); any other page of ours (home, pricing, buy, download) becomes plain text. Mail, phone

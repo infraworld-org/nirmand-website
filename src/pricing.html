@@ -378,6 +378,8 @@ body{background:#071029}
 .hdr-btn{font-size:11.5px}
 .foot .ft-grid h3,.foot .ft-copy{color:#5D5F66}
 .pr1 .cmp-table[data-view] .cmp-row .cmp-f,.pr1 .cmp-table[data-view] .cmp-row .cmp-p{opacity:1!important}
+.pr1 .pr-gp{margin-top:22px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.pr1 .pr-gp a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -388,7 +390,7 @@ body{background:#071029}
   </a>
   <nav class="hdr-r" aria-label="Site">
     <a class="hdr-btn" href="/"><span class="t2">Back to </span>home</a>
-    <a class="hdr-btn" href="/download">Early access <span class="arr" aria-hidden="true">↗</span></a>
+    <a class="hdr-btn" href="{{app.play.nav}}" rel="noopener">Get the app <span class="arr" aria-hidden="true">↗</span></a>
   </nav>
 </header>
 <main id="main">
@@ -401,6 +403,7 @@ body{background:#071029}
   <div class="wrap">
     <h2 class="sr">Bricks and Pro</h2>
 <!--include pricing-plans-->
+    <p class="pr-gp">You can also buy Bricks and Pro inside the app through <a href="{{app.play.pricing}}" rel="noopener">Google Play</a>.</p>
 
     <div class="pr-sub">
       <h3>How paying works</h3>

@@ -41,7 +41,7 @@
   },
 
   "app": {
-    "android_url": "",
+    "android_url": "https://play.google.com/store/apps/details?id=com.nirmand.app",
     "ios_url": "",
     "early_access_message": "Hi Nirmand, I would like early access to the app. My city: ",
     "delete_in_app": "open Profile → More → Delete account. To protect you, you need to have signed in within the last 15 minutes, and you type DELETE to confirm."

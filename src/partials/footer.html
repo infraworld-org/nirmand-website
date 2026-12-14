@@ -10,6 +10,7 @@
         <p>Email: <a href="mailto:{{company.email}}">{{company.email}}</a></p>
         <!--if company.phone--><p>Phone: <a href="{{company.phone_tel}}" style="white-space:nowrap">{{company.phone}}</a></p><!--/if company.phone-->
       </div>
+      <a href="{{app.play.footer}}" rel="noopener" aria-label="Get it on Google Play" style="display:inline-block;line-height:0;width:max-content"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy" style="height:69px;width:auto;margin:-11px"></a>
     </div>
     <div><h3>Product</h3><ul>
       <li><a href="/#preview" data-jump="preview">AI preview</a></li>
@@ -18,7 +19,7 @@
       <li><a href="/#selections" data-jump="selections">My Selections</a></li>
       <li><a href="/#expenses" data-jump="expenses">Expenses</a></li>
       <li><a href="/pricing">Pricing &amp; plans</a></li>
-      <li><a href="/download">Get the app</a></li>
+      <li><a href="{{app.play.footer}}" rel="noopener">Get the app</a></li>
     </ul></div>
     <div><h3>Company</h3><ul>
       <li><a href="/about">About Nirmand</a></li>
@@ -42,5 +43,5 @@
       <li><a href="/community-guidelines">Community guidelines</a></li>
     </ul></div>
   </div>
-  <p class="ft-copy"><span>© {{build.year}} {{company.legal_name}}</span><span>Made in Indore · Payments secured by Razorpay</span></p>
+  <p class="ft-copy"><span>© {{build.year}} {{company.legal_name}}</span><span>Made in Indore · Payments secured by Razorpay</span><span>Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
 </footer>

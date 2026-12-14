@@ -33,6 +33,8 @@
     { "source": "/get-app", "destination": "/download", "permanent": true },
     { "source": "/app", "destination": "/download", "permanent": true },
     { "source": "/early-access", "destination": "/download", "permanent": true },
+    { "source": "/download/android", "destination": "https://play.google.com/store/apps/details?id=com.nirmand.app&referrer=utm_source%3Dwebsite%26utm_medium%3Ddownload", "permanent": false },
+    { "source": "/d/:city([a-z0-9-]{1,40})", "destination": "https://play.google.com/store/apps/details?id=com.nirmand.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dnews_page%26utm_campaign%3D:city", "permanent": false },
     { "source": "/news", "destination": "/news-policy", "permanent": true },
     { "source": "/ai-policy", "destination": "/ai-content-policy", "permanent": true },
     { "source": "/guidelines", "destination": "/community-guidelines", "permanent": true },
