@@ -64,7 +64,9 @@ badalta hai) chala kar dekha: `%3D:city` → `%3D$1` ban jaata hai. Local test u
 ```
 `/d/<city>` me sirf `a-z 0-9 -` (40 tak) chalte hain; `/d/a%26b` jaisa kuch redirect nahi hota.
 Docs ke hisaab se aane wali query bhi saath jaati hai (jaise Instagram ka `fbclid`): Play use ignore karta hai.
-Preview deploy par asli test abhi baaki hai (neeche dekhein).
+Preview deploy (https://nirmand-website-git-claude-charming-ramanujan-dq2319-nirmand1.vercel.app) Vercel Deployment
+Protection ke peeche hai: bina login har path 302 → vercel.com/sso-api deta hai, isliye wahan redirect main khud nahi dekh
+paaya. Vercel me login karke `/download/android` aur `/d/idr` kholiye: Play listing khulni chahiye.
 
 ## Screenshots (`docs/play-link-01/`)
 
