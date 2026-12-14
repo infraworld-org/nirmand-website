@@ -6,7 +6,7 @@
 
 | Jagah | Pehle | Ab |
 |---|---|---|
-| Home hero | "Get early access" → #get-app | "Get the app" + official Google Play badge → Play (`utm_medium=hero`) |
+| Home hero | "Get early access" → #get-app | Sirf official Google Play badge → Play (`utm_medium=hero`) (15-Dec: button hataya) |
 | Home header (nav) | "Early access" → #get-app | "Get the app" → Play (`nav`) |
 | Home chapters menu, ch. 12 | "Early access" | "On Google Play" |
 | Home get-app section | "Get early access" + Android "Coming soon" | "Get the app" + Play badge → Play (`getapp`); iPhone "Coming soon" → `/download#iphone` |
@@ -15,12 +15,15 @@
 | Footer (har page) | "Get the app" → /download | "Get the app" + Play badge → Play (`footer`); copyright line me "Google Play and the Google Play logo are trademarks of Google LLC." |
 | /download | early access + "Coming soon on Google Play" | "Get Nirmand on Google Play" · badge (`download`) · desktop par QR · iPhone: "Coming soon on iPhone" + "Tell me when the iPhone app is ready" (mailto ops@nirmand.com, subject "iPhone app"). Apple badge nahi. |
 | Pricing page | — | Ek line: "You can also buy Bricks and Pro inside the app through Google Play." (`pricing`). Buy buttons waise hi. |
-| /download/android | — | 307 → Play (WhatsApp / SMS ke liye) |
+| /download/android | — | 307 → Play, `utm_medium=short_link` (WhatsApp / SMS ke liye; 15-Dec) |
 | /d/:city | — | 307 → Play, referrer `utm_source=instagram&utm_medium=news_page&utm_campaign=<city>` |
 
 Gate ki wajah se do aur chhoti line badli (ye "early access" text inhi me tha):
 - `help.html` FAQ "When can I download the app?": ab "Nirmand is on Google Play for Android phones. Get the app. The iPhone app is coming soon." (sirf website wali help; app ke andar wali copy me ye FAQ pehle se nahi hai.)
 - `buy.html`: button "Get early access" → "Get the app".
+- `buy.html` (15-Dec, Krishna): heading ab "You can buy Bricks and Pro inside the app through Google Play." + Play badge
+  (`utm_medium=buy`). Meta description bhi wahi baat kehta hai; intro se "checkout opens together with the app" hataya.
+  Daam ka koi naya daawa nahi.
 
 Andar ka kaam:
 - `site.config.json`: `app.android_url` = `https://play.google.com/store/apps/details?id=com.nirmand.app` (khaali tha). Baaki config same.
@@ -32,7 +35,7 @@ Andar ka kaam:
 ## Grep ka saboot (built site, `public/`)
 
 ```
-$ grep -rIl -i "early access\|early-access\|coming soon on google play" public/
+$ grep -rIl -i "early access\|early-access\|coming soon on google play\|opens with the app launch" public/
 (kuch nahi mila, exit 1)
 
 $ grep -rIo "Coming soon on iPhone" public/ | sort | uniq -c
@@ -47,6 +50,8 @@ utm_medium%3Dgetapp    → Nirmand: New Way to Build Home
 utm_medium%3Dfooter    → Nirmand: New Way to Build Home
 utm_medium%3Ddownload  → Nirmand: New Way to Build Home
 utm_medium%3Dpricing   → Nirmand: New Way to Build Home
+utm_medium%3Dbuy       → Nirmand: New Way to Build Home
+utm_medium%3Dshort_link → Nirmand: New Way to Build Home
 /d/idr ka final URL    → Nirmand: New Way to Build Home
 ```
 QR decode (jsQR): `https://play.google.com/store/apps/details?id=com.nirmand.app&referrer=utm_source%3Dwebsite%26utm_medium%3Ddownload`
@@ -59,7 +64,7 @@ seedha example nahi hai, isliye Vercel ka apna routing code (`@vercel/routing-ut
 badalta hai) chala kar dekha: `%3D:city` → `%3D$1` ban jaata hai. Local test usi code se:
 
 ```
-/download/android → 307 https://play.google.com/store/apps/details?id=com.nirmand.app&referrer=utm_source%3Dwebsite%26utm_medium%3Ddownload
+/download/android → 307 https://play.google.com/store/apps/details?id=com.nirmand.app&referrer=utm_source%3Dwebsite%26utm_medium%3Dshort_link
 /d/idr            → 307 https://play.google.com/store/apps/details?id=com.nirmand.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dnews_page%26utm_campaign%3Didr
 ```
 `/d/<city>` me sirf `a-z 0-9 -` (40 tak) chalte hain; `/d/a%26b` jaisa kuch redirect nahi hota.
@@ -71,10 +76,13 @@ paaya. Vercel me login karke `/download/android` aur `/d/idr` kholiye: Play list
 ## Screenshots (`docs/play-link-01/`)
 
 home-hero-390 · home-hero-1440 · home-getapp-390 · home-getapp-1440 · download-390 · download-1440 ·
-home-footer-390 · home-footer-1440 · pricing-line-1440. Mobile (390) par QR chhupa hai, sirf badge; desktop par QR dikhta hai.
+home-footer-390 · home-footer-1440 · pricing-line-1440 · buy-390 · buy-1440 (15-Dec ke baad dobara liye). Mobile (390) par QR chhupa hai, sirf badge; desktop par QR dikhta hai.
 
-## Founder ke dekhne layak
+## Founder ke faisle (15-Dec, Krishna) — ho gaye
 
-1. `/download/android` ke liye `utm_medium=download` rakha (prompt ki list me alag naam nahi tha); /download page ka badge bhi `download` hai, to Play Console me dono mile-jule dikhenge. Alag chahiye (jaise `shortlink`) to ek line ka badlaav.
-2. Home hero me "Get the app" button aur badge dono hain (item 1 + item 2 dono ke hisaab se). Ek hatana ho to bata dijiye.
-3. `/buy` page ki heading "Checkout opens with the app launch." abhi waise hi hai (checkout_url khaali hai); sirf button badla.
+1. `/download/android` → `utm_medium=short_link`; /download page ka badge `download` hi hai.
+2. Home hero me sirf Play badge; "Get the app" button hataya. Header ka "Get the app" waise hi.
+3. `/buy` heading badli + Play badge (`utm_medium=buy`).
+
+Abhi bhi khula: `/buy` par "What you will be able to buy" (website ke ₹ daam, Razorpay) waise hi hai, kyunki website
+checkout (`buy.checkout_url`) abhi band hai. `/buy` waise bhi edge par `/pricing` par redirect hota hai, ye page sirf fallback hai.

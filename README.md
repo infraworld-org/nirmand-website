@@ -47,10 +47,10 @@ help and the policies all read from there. Keep it the same as the app's `app_co
 
 **Google Play links:** `app.android_url` in `site.config.json` is the one Play listing. The build
 adds `&referrer=utm_source%3Dwebsite%26utm_medium%3D<place>` per place (`{{app.play.hero}}`,
-`getapp`, `download`, `footer`, `nav`, `pricing`) and draws the `/download` QR code
+`getapp`, `download`, `footer`, `nav`, `pricing`, `buy`) and draws the `/download` QR code
 (`/assets/img/qr-google-play.svg`, via `scripts/vendor/qrcode-generator.mjs`; no outside service).
 The badge is Google's official artwork, `assets/img/google-play-badge.png`, unchanged.
-Short links in `vercel.json`: `/download/android` (WhatsApp, SMS) and `/d/<city>` (Nirmand News,
+Short links in `vercel.json`: `/download/android` (WhatsApp, SMS, `utm_medium=short_link`) and `/d/<city>` (Nirmand News,
 `utm_source=instagram`, `utm_medium=news_page`, `utm_campaign=<city>`). The build fails if either
 stops pointing at `app.android_url`.
 

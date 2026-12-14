@@ -106,7 +106,7 @@ function buildContext() {
 
 // Google Play links. One listing (app.android_url); only utm_medium changes with the place on the
 // site the link sits in, so Play Console shows which button people used. No tracking script.
-const PLAY_PLACES = ['hero', 'getapp', 'download', 'footer', 'nav', 'pricing'];
+const PLAY_PLACES = ['hero', 'getapp', 'download', 'footer', 'nav', 'pricing', 'buy'];
 const playReferrer = (medium) => encodeURIComponent(`utm_source=website&utm_medium=${medium}`);
 function playLinks(base) {
   if (!/^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+$/.test(base || '')) {

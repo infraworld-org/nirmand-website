@@ -1703,8 +1703,6 @@ html{background:#071029}
    side, taken back with a negative margin so the visible badge lines up with the buttons. */
 .gp{display:inline-block;line-height:0;width:max-content;border-radius:8px}
 .gp img{height:72px;width:auto;margin:-12px}
-.open .gp-row{margin-top:18px}
-@media (max-width:900px){.open .gp-row{order:4;margin-top:0}}
 .stores .gp img{height:76px;margin:-12.5px}
 </style>
 </head>
@@ -1792,8 +1790,7 @@ html{background:#071029}
         <div class="kick"><span class="lbl-s">01</span><span class="rule"></span><p class="lbl-s">Nirmand · The app for building your home</p></div>
         <h1>Plan, choose, preview and build your home — <em>all in one app.</em></h1>
         <p class="lede">From the first plan to the last bill. Create the project for your home, flat, office or shop; choose real products room by room; see them on a photo of your own room with AI; decide with your family; and run the site with your architect and contractor, every rupee on record.</p>
-        <div class="cta-row"><a class="pill-sun" href="{{app.play.hero}}" rel="noopener">Get the app</a><button type="button" class="pill-ghost" data-walkthrough><i aria-hidden="true">▶</i>Watch the walkthrough</button></div>
-        <div class="gp-row"><a class="gp" href="{{app.play.hero}}" rel="noopener"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+        <div class="cta-row"><a class="gp" href="{{app.play.hero}}" rel="noopener"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a><button type="button" class="pill-ghost" data-walkthrough><i aria-hidden="true">▶</i>Watch the walkthrough</button></div>
         <div class="tour ov" id="tour" aria-label="What the app does: hover or tap a card and the ring turns to that screen">
           <div class="ov-grid" role="tablist">
             <button type="button" role="tab" class="on" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg><b>Projects &amp; spaces</b><span>Home, flat, office or shop, with every room inside it.</span></button>
