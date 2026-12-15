@@ -113,6 +113,16 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .btn-line{border-color:var(--ink);color:var(--ink)!important}
 .btn:hover{filter:brightness(1.06)}
 .btn svg{width:18px;height:18px}
+/* Google Play badge: Google's artwork, unchanged. The PNG has 41/250 transparent space on every
+   side, taken back with a negative margin so the visible badge lines up with the text. */
+.gp{display:inline-block;line-height:0;width:max-content;border-radius:8px}
+.gp img{height:84px;width:auto;margin:-14px;max-width:none}
+.dl-play{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;margin:8px 0}
+/* QR only where it helps: a computer, so the phone can scan it. A phone gets the badge alone. */
+.dl-qr{display:none;margin:0;align-items:center;gap:18px;max-width:420px}
+.dl-qr img{width:144px;height:144px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+.dl-qr figcaption{font-size:15px;line-height:1.5;color:var(--ink-2)}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.dl-qr{display:flex}}
 
 .faq{display:grid;gap:10px}
 .faq details{background:var(--white);border:1px solid var(--rule);border-radius:14px}

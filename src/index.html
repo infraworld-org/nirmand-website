@@ -1699,6 +1699,11 @@ html{background:#071029}
 .chrome-off .rail,.chrome-off .count{opacity:0}
 .pr1 .cmp-table[data-view] .cmp-row .cmp-f,.pr1 .cmp-table[data-view] .cmp-row .cmp-p{opacity:1!important}
 @media (min-width:901px){.pn .p2-big{font-size:clamp(2.6rem,5.4vw,6.2rem)}}
+/* Google Play badge: Google's artwork, unchanged. The PNG has 41/250 transparent space on every
+   side, taken back with a negative margin so the visible badge lines up with the buttons. */
+.gp{display:inline-block;line-height:0;width:max-content;border-radius:8px}
+.gp img{height:72px;width:auto;margin:-12px}
+.stores .gp img{height:76px;margin:-12.5px}
 </style>
 </head>
 <body>
@@ -1715,7 +1720,7 @@ html{background:#071029}
   <ul class="hdr-links" aria-label="Sections"><li><a href="#reels" data-jump>Reels</a></li><li><a href="#preview" data-jump>AI preview</a></li><li><a href="#catalogue" data-jump>Catalogue</a></li><li><a href="#family" data-jump>Family</a></li><li><a href="#family" data-jump>Experts</a></li><li><a href="/pricing">Pricing</a></li></ul>
   <nav class="hdr-r" aria-label="Site">
     <button class="hdr-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="The chapters"><span class="t2">The </span><span class="t4">chapters </span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
-    <a class="hdr-btn" href="#get-app" data-jump>Early access <span class="arr" aria-hidden="true">↗</span></a>
+    <a class="hdr-btn" href="{{app.play.nav}}" rel="noopener">Get the app <span class="arr" aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
@@ -1741,7 +1746,7 @@ html{background:#071029}
     <li><a href="#selections" data-jump><span class="n">09</span><span class="t">My Selections</span><span class="s">Your construction diary</span></a></li>
     <li><a href="#expenses" data-jump><span class="n">10</span><span class="t">Every rupee</span><span class="s">Tracked</span></a></li>
     <li><a href="#pricing" data-jump><span class="n">11</span><span class="t">Pricing</span><span class="s">Free · Bricks · Pro</span></a></li>
-    <li><a href="#get-app" data-jump><span class="n">12</span><span class="t">Get the app</span><span class="s">Early access</span></a></li>
+    <li><a href="#get-app" data-jump><span class="n">12</span><span class="t">Get the app</span><span class="s">On Google Play</span></a></li>
   </ol>
 </nav>
 
@@ -1785,7 +1790,7 @@ html{background:#071029}
         <div class="kick"><span class="lbl-s">01</span><span class="rule"></span><p class="lbl-s">Nirmand · The app for building your home</p></div>
         <h1>Plan, choose, preview and build your home — <em>all in one app.</em></h1>
         <p class="lede">From the first plan to the last bill. Create the project for your home, flat, office or shop; choose real products room by room; see them on a photo of your own room with AI; decide with your family; and run the site with your architect and contractor, every rupee on record.</p>
-        <div class="cta-row"><a class="pill-sun" href="#get-app" data-jump="get-app">Get early access</a><button type="button" class="pill-ghost" data-walkthrough><i aria-hidden="true">▶</i>Watch the walkthrough</button></div>
+        <div class="cta-row"><a class="gp" href="{{app.play.hero}}" rel="noopener"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a><button type="button" class="pill-ghost" data-walkthrough><i aria-hidden="true">▶</i>Watch the walkthrough</button></div>
         <div class="tour ov" id="tour" aria-label="What the app does: hover or tap a card and the ring turns to that screen">
           <div class="ov-grid" role="tablist">
             <button type="button" role="tab" class="on" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg><b>Projects &amp; spaces</b><span>Home, flat, office or shop, with every room inside it.</span></button>
@@ -2224,7 +2229,7 @@ html{background:#071029}
     <span class="rule fade"></span>
     <h2 class="d-l"><span class="ln"><span>Let's build</span></span><span class="ln"><span><em>your home.</em></span></span></h2>
     <div class="ct-btns fade">
-      <!--if company.whatsapp_link--><a class="pill-sun" href="{{company.whatsapp_link}}" rel="noopener">Get early access on WhatsApp</a><!--/if company.whatsapp_link--><!--if !company.whatsapp_link--><a class="pill-sun" href="/download">Get early access</a><!--/if !company.whatsapp_link-->
+      <a class="pill-sun" href="{{app.play.getapp}}" rel="noopener">Get the app</a>
       <button class="pill-w" id="wtOpen"><i aria-hidden="true">▶</i>Watch the walkthrough</button>
       <a class="ul lbl-s" href="/contact">Contact us <span aria-hidden="true">→</span></a>
     </div>
@@ -2233,8 +2238,8 @@ html{background:#071029}
       <span>{{company.hours}}</span>
     </div>
     <div class="stores fade">
-      <a class="store" href="/download"><span><small>Android</small><b>Coming soon</b></span></a>
-      <a class="store" href="/download"><span><small>iPhone</small><b>Coming soon</b></span></a>
+      <a class="gp" href="{{app.play.getapp}}" rel="noopener"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+      <a class="store" href="/download#iphone"><span><small>iPhone</small><b>Coming soon</b></span></a>
     </div>
     <p class="ct-foot lbl-s">{{company.legal_name}} · {{company.office.city}}, {{company.office.state}}</p>
   </section>
