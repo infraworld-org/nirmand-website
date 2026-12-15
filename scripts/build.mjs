@@ -97,10 +97,14 @@ function buildContext() {
       pro: { ...p.pro, price_fmt: inr(p.pro.price) },
       free: p.free,
       final_look: p.final_look,
-      price_note: 'Prices shown are the final amount you pay. Nothing more is added at checkout.',
+      // Purchases happen only inside the app, on Google Play (founder, 16 Dec 2026). One line, used
+      // on the home page, pricing, help and the /buy fallback; the website checkout stays off.
+      buy_line: 'Buy Bricks and Pro inside the Nirmand app on Google Play. Prices are the same as shown here.',
+      price_note: 'Prices shown are the final amount you pay on Google Play.',
     },
     build: { date: iso(today), year: String(today.getUTCFullYear()) },
-    org_jsonld: orgJsonLd(c, o, officeComplete),
+    seo: cfg.seo || {},
+    org_jsonld: orgJsonLd(c, o, officeComplete, { path: '/', lang: 'en-IN', title: cfg.seo?.home?.title, description: cfg.seo?.home?.description }),
   };
 }
 
@@ -131,9 +135,15 @@ function qrSvg(text) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size * 6}" height="${size * 6}" shape-rendering="crispEdges"><title>Nirmand on Google Play</title><rect width="${size}" height="${size}" fill="#fff"/><path fill="#000" d="${d}"/></svg>\n`;
 }
 
-function orgJsonLd(c, o, officeComplete) {
+// Company profiles that are the company itself. news_instagram_indore is a news page, not the
+// company's profile, so it is linked in the footer but never listed in sameAs.
+const SAME_AS_KEYS = ['instagram', 'linkedin', 'youtube', 'x', 'facebook', 'google_business'];
+// Play lists Nirmand under House & Home; HomeApplication is the schema.org / Google value for it.
+const PLAY_CATEGORY = 'HomeApplication';
+
+function orgJsonLd(c, o, officeComplete, pageInfo) {
   const site = cfg.site.url;
-  const sameAs = Object.values(cfg.social).filter((v) => typeof v === 'string' && /^https?:\/\//.test(v));
+  const sameAs = SAME_AS_KEYS.map((k) => cfg.social?.[k]).filter((v) => typeof v === 'string' && /^https:\/\/\S+$/.test(v));
   const support = { '@type': 'ContactPoint', contactType: 'customer support', email: c.email, areaServed: 'IN', availableLanguage: ['en', 'hi'] };
   if (c.phone) support.telephone = c.phone;
   const address = { '@type': 'PostalAddress', addressLocality: o.city, addressRegion: o.state, addressCountry: 'IN' };
@@ -146,7 +156,7 @@ function orgJsonLd(c, o, officeComplete) {
     '@id': `${site}/#org`,
     name: c.brand,
     legalName: c.legal_name,
-    alternateName: ['Nirmaan', 'Nirman'],
+    alternateName: ['Nirmand App', 'Nirmand India', 'निर्मांड'],
     url: `${site}/`,
     logo: `${site}/assets/img/logo-ink.png`,
     email: c.email,
@@ -157,8 +167,36 @@ function orgJsonLd(c, o, officeComplete) {
   if (c.phone) org.telephone = c.phone;
   if (c.cin) org.identifier = { '@type': 'PropertyValue', propertyID: 'CIN', value: c.cin };
   if (sameAs.length) org.sameAs = sameAs;
-  const website = { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: c.brand, publisher: { '@id': `${site}/#org` }, inLanguage: 'en-IN' };
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, website] }).replace(/</g, '\\u003c');
+  const website = { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: c.brand, publisher: { '@id': `${site}/#org` }, inLanguage: ['en-IN', 'hi-IN'] };
+  const graph = [org, website];
+  if (cfg.app.android_url) {
+    graph.push({
+      '@type': 'MobileApplication',
+      '@id': `${site}/#app`,
+      name: c.brand,
+      operatingSystem: 'Android',
+      applicationCategory: PLAY_CATEGORY,
+      installUrl: cfg.app.android_url,
+      url: cfg.app.android_url,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      publisher: { '@id': `${site}/#org` },
+    });
+  }
+  if (pageInfo) {
+    const url = `${site}${pageInfo.path}`;
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: pageInfo.title,
+      description: pageInfo.description,
+      inLanguage: pageInfo.lang,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': `${site}/#org` },
+      mainEntity: { '@id': `${site}/#app` },
+    });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 const ctx = buildContext();
 
@@ -532,6 +570,29 @@ for (const p of pages) {
   }
   for (const m of text.matchAll(/\ssrcset="([^"]*)"/g)) {
     for (const part of m[1].split(',')) checkLink(part.trim().split(/\s+/)[0], p, name);
+  }
+}
+
+// Search results: every indexable page has its own title and description (a copy is a build error),
+// every image has an alt attribute (alt="" for decoration), and titles stay short enough to show.
+const seenHead = { title: new Map(), description: new Map() };
+for (const p of pages.filter((x) => x.meta.sitemap)) {
+  const name = p.slug || 'index';
+  const head = {
+    title: (p.html.match(/<title>([^<]*)<\/title>/) || [])[1],
+    description: (p.html.match(/<meta name="description" content="([^"]*)"/) || [])[1],
+  };
+  for (const k of ['title', 'description']) {
+    if (!head[k]) continue;
+    const other = seenHead[k].get(head[k]);
+    if (other) errors.push(`${name}: same ${k} as ${other} ("${head[k]}"); every page needs its own`);
+    else seenHead[k].set(head[k], name);
+  }
+  if (head.title && [...head.title.replace(/&amp;/g, '&')].length > 70) warnings.push(`${name}: title is ${[...head.title].length} characters; Google shows about 60`);
+}
+for (const p of pages) {
+  for (const m of visible(p.html).matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt="/.test(m[0])) errors.push(`${p.slug || 'index'}: <img> without alt (${m[0].slice(0, 80)}…); use alt="" for a decorative image`);
   }
 }
 

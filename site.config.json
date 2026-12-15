@@ -37,7 +37,19 @@
     "linkedin": "",
     "youtube": "",
     "x": "",
+    "facebook": "",
+    "google_business": "",
     "news_instagram_indore": "https://www.instagram.com/nirmandnews.indore/"
+  },
+
+  "seo": {
+    "_readme": "Search engines. home is the title and description of the English home page (and its og/twitter tags). Verification codes are optional (DNS verification works too): paste only the code from the content=\"...\" part; empty = no tag.",
+    "home": {
+      "title": "Nirmand: Home Building App for Indian Families",
+      "description": "Plan your home with your family, see real products in your own room with AI, and keep site, contractor and payments in one place. Free on Google Play."
+    },
+    "google_site_verification": "",
+    "bing_site_verification": ""
   },
 
   "app": {

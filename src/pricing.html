@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pricing: Bricks and Pro · Nirmand</title>
-<meta name="description" content="Nirmand pricing: start free. Bricks for AI previews from {{pricing.from_fmt}}, and Pro for one project at {{pricing.pro.price_fmt}} for {{pricing.pro.days}} days. No subscriptions, no auto-renewal; payments by Razorpay.">
+<meta name="description" content="Nirmand pricing: start free. Bricks for AI previews from {{pricing.from_fmt}}; Pro for one project at {{pricing.pro.price_fmt}} for {{pricing.pro.days}} days. No auto-renewal. Buy in the app on Google Play.">
 <meta name="theme-color" content="#071029">
 <link rel="canonical" href="https://nirmand.com/pricing">
 <link rel="manifest" href="/site.webmanifest">
@@ -16,6 +16,9 @@
 <meta property="og:url" content="https://nirmand.com/pricing">
 <meta property="og:image" content="https://nirmand.com/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pricing: Bricks and Pro · Nirmand">
+<meta name="twitter:description" content="Start free. Bricks for AI previews from {{pricing.from_fmt}}; Pro for one project at {{pricing.pro.price_fmt}} for {{pricing.pro.days}} days. No subscriptions.">
+<meta name="twitter:image" content="https://nirmand.com/assets/img/og-image.png">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css">
@@ -378,8 +381,7 @@ body{background:#071029}
 .hdr-btn{font-size:11.5px}
 .foot .ft-grid h3,.foot .ft-copy{color:#5D5F66}
 .pr1 .cmp-table[data-view] .cmp-row .cmp-f,.pr1 .cmp-table[data-view] .cmp-row .cmp-p{opacity:1!important}
-.pr1 .pr-gp{margin-top:22px;font-size:15px;line-height:1.5;color:var(--ink-2)}
-.pr1 .pr-gp a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pr1 .pay-steps a{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -403,14 +405,13 @@ body{background:#071029}
   <div class="wrap">
     <h2 class="sr">Bricks and Pro</h2>
 <!--include pricing-plans-->
-    <p class="pr-gp">You can also buy Bricks and Pro inside the app through <a href="{{app.play.pricing}}" rel="noopener">Google Play</a>.</p>
 
     <div class="pr-sub">
-      <h3>How paying works</h3>
+      <h3>How buying works</h3>
       <ol class="pay-steps">
-        <li><b>Pick the project</b><p>Bricks and Pro are bought for one project, so you choose it first. You can also buy a Bricks pack as a gift for a family member in that project.</p></li>
-        <li><b>Pay with Razorpay</b><p>UPI, cards, net banking or wallets. Razorpay handles your payment details; Nirmand never sees your card number or UPI PIN.</p></li>
-        <li><b>Use it right away</b><p>Bricks land in the project as soon as the payment is confirmed. Pro lifts the limits for {{pricing.pro.days}} days, with no auto-renewal.</p></li>
+        <li><b>Open the app</b><p>Get Nirmand on <a href="{{app.play.pricing}}" rel="noopener">Google Play</a> and open the project you want Bricks or Pro for. Both are bought for one project.</p></li>
+        <li><b>Pay on Google Play</b><p>Choose a Bricks pack or Pro. Google Play takes the payment at the price shown here; Nirmand never sees your card or bank details.</p></li>
+        <li><b>Use it right away</b><p>Bricks land in the project as soon as Google Play confirms the payment. Pro lifts the limits for {{pricing.pro.days}} days, with no auto-renewal.</p></li>
       </ol>
     </div>
 
@@ -419,13 +420,13 @@ body{background:#071029}
       <div class="faq">
         <details><summary>Do I have to pay to use Nirmand?</summary><div><p>No. Creating your project, browsing the catalogue, shortlisting, inviting your family and keeping records are free, within the Free-plan limits. You pay only for AI previews (Bricks) and, if you want the limits lifted for a project, for Pro.</p></div></details>
         <details><summary>What exactly is one Brick?</summary><div><p>One AI preview of one product on a photo of your own room. Creating it again uses one more Brick. If a preview fails, the Brick comes back to you automatically. Your first project comes with {{pricing.free.first_project_bricks}} free Bricks.</p></div></details>
-        <details><summary>Are Bricks tied to a project?</summary><div><p>Yes. Bricks belong to the project you buy them for, and you can buy a pack as a gift for a family member in that project so they can create previews too.</p></div></details>
+        <details><summary>Are Bricks tied to a project?</summary><div><p>Yes. Bricks belong to the project you buy them for, and they can be used only in that project.</p></div></details>
         <details><summary>Do Bricks expire?</summary><div><p>No. Unused Bricks stay in the project for as long as your account is open.</p></div></details>
         <details><summary>Does Pro renew by itself?</summary><div><p>No. Pro is {{pricing.pro.price_fmt}} for one project for {{pricing.pro.days}} days. When it ends, you renew only if you want to; nothing is charged automatically. Renew early and the new days are added to what is left.</p></div></details>
         <details><summary>What happens when Pro ends?</summary><div><p>The project goes back to the Free limits. Nothing you added is deleted; you just cannot add more beyond the Free limits until you renew.</p></div></details>
         <details><summary>Can I get a refund?</summary><div><p>Bricks and Pro are delivered as soon as you pay, so purchases are final. You get a full refund if a payment failed but money was taken, if you were charged twice, or if what you bought was not added to your project. Read the <a href="/refund-policy">cancellation and refund policy</a>.</p></div></details>
-        <details><summary>Is anything added at checkout?</summary><div><p>No. The price you see is the final amount you pay.</p></div></details>
-        <details><summary>Which payment methods work?</summary><div><p>UPI, debit and credit cards, net banking and popular wallets, through Razorpay.</p></div></details>
+        <details><summary>Where do I buy Bricks and Pro?</summary><div><p>{{pricing.buy_line}}</p></div></details>
+        <details><summary>Is anything added to the price?</summary><div><p>No. {{pricing.price_note}}</p></div></details>
       </div>
     </div>
   </div>
