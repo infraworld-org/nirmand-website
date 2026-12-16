@@ -10,6 +10,7 @@ Hosted on Vercel. Every push to `main` builds and deploys automatically.
 ```
 site.config.json      company facts and prices: CIN, address, email, phone, packs, Pro
 src/index.html        the homepage film (hand-built, uses the shared footer and pricing)
+src/hi/home.hi.txt    the Hindi home page /hi: every English line of the homepage, then its Hindi
 src/pricing.html      the pricing page
 src/layout.html       the shell for every content page (header, title band, footer)
 src/pages/*.html      one file per content page: about, contact, privacy, terms, …
@@ -38,6 +39,23 @@ cannot deploy without them (IT Rules 2021, SPDI Rules 2011 rule 5(9), E-Commerce
 
 **A price or pack:** change `pricing` in `site.config.json`. The homepage, the pricing page,
 help and the policies all read from there. Keep it the same as the app's `app_config`.
+
+**Buying:** Bricks and Pro are bought only inside the app, on Google Play. The site says so with one line,
+`pricing.buy_line` in `scripts/build.mjs` (with `pricing.price_note`, the tax line); every plan button goes to the
+Play listing. The website checkout stays off (`buy.checkout_url` empty).
+
+**Search engines:** `seo.home` in `site.config.json` is the home page title and description (also og / twitter),
+`seo.hi` the same for `/hi`. Every indexable page must have its own title and description: a copy fails the build,
+and so does an `<img>` without `alt` (use `alt=""` for decoration). `seo.google_site_verification` and
+`seo.bing_site_verification` add the verification tag to the home page when filled. Company profiles go in
+`social` (instagram, linkedin, youtube, x, facebook, google_business): the footer links them and the schema lists
+them in `sameAs`. `news_instagram_indore` is linked in the footer only. The plan for later rounds is
+`docs/SEO_PLAN.md`.
+
+**The Hindi home page (`/hi`):** built from `src/index.html` and `src/hi/home.hi.txt` (an English line, then
+`= ` and the Hindi). Change a line on the English homepage and the build names the Hindi line to update; English
+left on `/hi` also fails the build. Values from the config that show in Hindi have their own field
+(`company.hours_hi`, `pricing.packs[].name_hi` / `tag_hi`). `/` and `/hi` point to each other (`hreflang`).
 
 **Policy text:** edit the page in `src/pages/`. If the change is material, also change
 `site.policies_updated` in `site.config.json` (it sets the "Last updated" date on every policy).
@@ -73,7 +91,8 @@ npx serve public
 ```
 
 The build fails on broken internal links, missing images, a page without a title,
-description or canonical, invalid structured data, or leftover text such as "TODO",
+description or canonical, two pages with the same title or description, an image without alt,
+invalid structured data, English left on the Hindi page, or leftover text such as "TODO",
 "to be added" or `{{`. `node scripts/build.mjs --strict` also fails while any company
 fact is missing; use it before the Razorpay review.
 

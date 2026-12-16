@@ -1,0 +1,991 @@
+# The Hindi home page (/hi), line by line.
+#
+# How it works: scripts/build.mjs takes src/index.html (with the footer and pricing partials),
+# replaces each English line below with the Hindi line under it, and writes /hi.
+#   - A plain line is a whole piece of text on the page (or a whole alt / aria-label value).
+#   - "raw: " is exactly those characters, markup included (for headings with <em> or <br>).
+#   - "js: " is a quoted string inside the page's scripts (rooms, items, reels and so on).
+#   - The Hindi goes on the next line, after "= ".
+# If the English page changes and a line here no longer matches, the build stops and names
+# the line. If English is left on the Hindi page, the build stops and lists the words.
+# Words like ब्रिक्स, प्रो, फ़ैमिली वॉइस, माय सिलेक्शन्स are the app's own names, in Devanagari.
+
+# ------------------------------------------------------------------ header, chapters menu
+raw: <a class="hdr-btn hdr-lang" href="/hi" lang="hi" hreflang="hi-IN">हिन्दी</a>
+= <a class="hdr-btn hdr-lang" href="/" lang="en" hreflang="en-IN">English</a>
+Nirmand, back to the top
+= Nirmand, सबसे ऊपर जाएँ
+Sections
+= हिस्से
+Site
+= साइट
+Reels
+= रील्स
+AI preview
+= AI प्रीव्यू
+Catalogue
+= कैटलॉग
+Family
+= परिवार
+Experts
+= एक्सपर्ट
+Pricing
+= दाम
+raw: <span class="t2">The </span><span class="t4">chapters </span>
+= <span class="t2"></span><span class="t4">अध्याय </span>
+The chapters
+= अध्याय
+Get the app
+= ऐप डाउनलोड करें
+Scroll
+= स्क्रॉल
+Chapters
+= अध्याय
+Close
+= बंद करें
+Nirmand · Your home, build together.
+= Nirmand · आपका घर, मिलकर बनाइए।
+raw: From blank walls to a <em>finished home.</em>
+= खाली दीवारों से <em>तैयार घर तक।</em>
+Twelve chapters, in the order you will use the app.
+= बारह अध्याय, उसी क्रम में जिसमें आप ऐप इस्तेमाल करेंगे।
+The opening
+= शुरुआत
+What the app is
+= ऐप क्या है
+The house
+= घर
+Through the door
+= दरवाज़े के अंदर
+Create your project
+= अपना प्रोजेक्ट बनाइए
+Type · name · spaces, in 3D
+= टाइप · नाम · कमरे, 3D में
+Surface by surface
+= हर हिस्सा, एक-एक करके
+The app, space by space
+= ऐप, कमरा-दर-कमरा
+Swipe products
+= प्रोडक्ट स्वाइप करें
+Shortlist what you love
+= जो पसंद आए, शॉर्टलिस्ट करें
+Your room, AI preview
+= आपका कमरा, AI प्रीव्यू
+Click a photo · see it finished
+= फ़ोटो खींचिए · तैयार कमरा देखिए
+The catalogue
+= कैटलॉग
+{{catalogue.products}} products · {{catalogue.brands}} brands
+= {{catalogue.products}} प्रोडक्ट · {{catalogue.brands}} ब्रांड
+Family &amp; experts
+= परिवार और एक्सपर्ट
+Decide together
+= मिलकर तय करें
+My Selections
+= माय सिलेक्शन्स
+Your construction diary
+= आपके घर बनने की डायरी
+Every rupee
+= हर रुपया
+Tracked
+= हिसाब में
+Free · Bricks · Pro
+= फ़्री · ब्रिक्स · प्रो
+On Google Play
+= Google Play पर
+
+# ------------------------------------------------------------------ 01 · the opening
+Nirmand · Home building app for Indian families
+= Nirmand · भारतीय परिवारों के लिए घर बनाने का ऐप
+raw: <h1>Plan, choose, preview and build your home — <em>all in one app.</em></h1>
+= <h1>घर की प्लानिंग, सामान चुनना, पहले से देखना और घर बनाना — <em>सब एक ही ऐप में।</em></h1>
+From the first plan to the last bill. Create the project for your home, flat, office or shop; choose real products room by room; see them on a photo of your own room with AI; decide with your family; and run the site with your architect and contractor, every rupee on record.
+= पहले नक्शे से आख़िरी बिल तक। अपने घर, फ़्लैट, ऑफ़िस या दुकान का प्रोजेक्ट बनाइए; कमरा-दर-कमरा असली प्रोडक्ट चुनिए; AI से उन्हें अपने ही कमरे की फ़ोटो पर देखिए; परिवार के साथ फ़ैसला कीजिए; और आर्किटेक्ट व ठेकेदार के साथ साइट चलाइए, हर रुपये का हिसाब रखते हुए।
+Get it on Google Play
+= Google Play पर पाएँ
+Watch the walkthrough
+= ऐप का पूरा वीडियो देखें
+What the app does: hover or tap a card and the ring turns to that screen
+= ऐप क्या करता है: किसी कार्ड पर टैप करें, घूमती स्क्रीनें उसी पर रुक जाएँगी
+Projects &amp; spaces
+= प्रोजेक्ट और कमरे
+Home, flat, office or shop, with every room inside it.
+= घर, फ़्लैट, ऑफ़िस या दुकान, उसके हर कमरे के साथ।
+Catalogue &amp; reels
+= कैटलॉग और रील्स
+{{catalogue.products}} real products from {{catalogue.brands}} brands, scrolled like reels. Shortlist what you love.
+= {{catalogue.brands}} ब्रांड के {{catalogue.products}} असली प्रोडक्ट, रील्स की तरह स्क्रॉल कीजिए। जो पसंद आए, शॉर्टलिस्ट कीजिए।
+Surfaces &amp; AI preview
+= फ़र्श-दीवार और AI प्रीव्यू
+Every room, surface by surface. One photo, and AI shows it finished.
+= हर कमरा, फ़र्श से छत तक। बस एक फ़ोटो, और AI दिखा देता है कि तैयार होकर कैसा लगेगा।
+Family voice
+= फ़ैमिली वॉइस
+Ask the family, collect approvals, finalize together.
+= परिवार से पूछिए, सबकी हाँ लीजिए, मिलकर फ़ाइनल कीजिए।
+Expenses &amp; site
+= खर्च और साइट
+Every bill, payment and site material on record.
+= हर बिल, हर भुगतान और साइट का हर सामान, सब हिसाब में।
+Architects &amp; contractors
+= आर्किटेक्ट और ठेकेदार
+Your experts on the same project, with a ledger for each.
+= आपके एक्सपर्ट उसी प्रोजेक्ट में, हर एक का अलग खाता।
+Six real screens from the Nirmand app, turning slowly. Drag to turn.
+= Nirmand ऐप की छह असली स्क्रीनें, धीरे-धीरे घूमती हुई। घुमाने के लिए खींचें।
+Projects: every home, flat, office or shop with its own spaces, team and budget
+= प्रोजेक्ट: हर घर, फ़्लैट, ऑफ़िस या दुकान अपने कमरों, टीम और बजट के साथ
+Reels: real products shown applied in a room
+= रील्स: असली प्रोडक्ट, कमरे में लगे हुए
+Living room: floor, walls, accent wall and ceiling, each with its status
+= लिविंग रूम: फ़र्श, दीवारें, एक्सेंट वॉल और छत, हर एक का स्टेटस
+People of my home: owner, contractor and family members
+= मेरे घर के लोग: मालिक, ठेकेदार और परिवार वाले
+Expenses: what was spent with shops, contractors and on site
+= खर्च: दुकानों पर, ठेकेदारों को और साइट पर कितना गया
+Contractor ledger: bills raised, payments made and the balance
+= ठेकेदार का खाता: आए हुए बिल, दिया गया पैसा और बाकी रकम
+Drag to turn
+= घुमाने के लिए खींचें
+Scroll · step inside
+= स्क्रॉल करें · अंदर चलें
+
+# ------------------------------------------------------------------ 02 · the house
+The finished home: a two-storey house with a charcoal fascia, stone-clad upper box with a metal screen, green wall, glass railings and a paved drive
+= तैयार घर: दो मंज़िला मकान, गहरे रंग की फ़ेशिया, ऊपर पत्थर लगा हिस्सा और धातु की जाली, हरी दीवार, काँच की रेलिंग और पक्का रास्ता
+The living room, finished: marble floor, wood panels, cove ceiling and a chandelier
+= तैयार लिविंग रूम: मार्बल का फ़र्श, लकड़ी के पैनल, कोव सीलिंग और झूमर
+02 · The house
+= 02 · घर
+The finished home
+= तैयार घर
+Illustration · a G+1 home
+= चित्र · एक G+1 घर
+Scroll to step inside
+= अंदर चलने के लिए स्क्रॉल करें
+Welcome home
+= घर में आपका स्वागत है
+Living room · Illustration
+= लिविंग रूम · चित्र
+
+# ------------------------------------------------------------------ 03 · create your project
+Create your project in 3 steps
+= 3 कदम में अपना प्रोजेक्ट बनाइए
+03 · Create your project in 3 steps
+= 03 · 3 कदम में अपना प्रोजेक्ट बनाइए
+Type → Name → Spaces
+= टाइप → नाम → कमरे
+A 3D cutaway of the house: kitchen, bathroom, bedroom, dining area, drawing room, living room and the entrance, on the structure, with the drive and lawn in front
+= घर का 3D कटअवे: किचन, बाथरूम, बेडरूम, डाइनिंग एरिया, ड्रॉइंग रूम, लिविंग रूम और एंट्रेंस, ढाँचे पर, सामने रास्ता और लॉन
+raw: Create your<br>project in <em>3 steps.</em>
+= अपना प्रोजेक्ट<br>बनाइए <em>3 कदम में।</em>
+A family with their architect and contractor, deciding over the plan in the new living room
+= नए लिविंग रूम में अपने आर्किटेक्ट और ठेकेदार के साथ नक्शे पर फ़ैसला करता एक परिवार
+App screen, step 1 of 3: What are you building? Home, Flat, Office or Shop
+= ऐप की स्क्रीन, कदम 1/3: आप क्या बना रहे हैं? घर, फ़्लैट, ऑफ़िस या दुकान
+Step 1 / Type
+= कदम 1 / टाइप
+Pick what you are building, name it, choose your spaces.
+= चुनिए क्या बना रहे हैं, उसे नाम दीजिए, अपने कमरे चुनिए।
+Home
+= घर
+Flat
+= फ़्लैट
+Office
+= ऑफ़िस
+Shop
+= दुकान
+PRO · Building something bigger?
+= प्रो · कुछ बड़ा बना रहे हैं?
+Scroll to wander →
+= आगे देखने के लिए स्क्रॉल करें →
+App screen, step 2 of 3: Name your project — project name and city
+= ऐप की स्क्रीन, कदम 2/3: प्रोजेक्ट का नाम — प्रोजेक्ट का नाम और शहर
+A finished living room with a dark wood slat accent wall
+= तैयार लिविंग रूम, गहरी लकड़ी की पट्टियों वाली एक्सेंट वॉल के साथ
+raw: Give it a name<br><em>and a location.</em>
+= नाम दीजिए<br><em>और जगह बताइए।</em>
+Step 2 / Name
+= कदम 2 / नाम
+Project name and city, or tap once to use your location.
+= प्रोजेक्ट का नाम और शहर, या एक टैप में अपनी लोकेशन डालिए।
+Use my location
+= मेरी लोकेशन लें
+App screen, step 3 of 3: Which spaces are in your project? Living Room, Drawing Room, Bedroom, Structure, Entrance/Foyer, Dining Area, Bathroom, Kitchen
+= ऐप की स्क्रीन, कदम 3/3: आपके प्रोजेक्ट में कौन-से कमरे हैं? लिविंग रूम, ड्रॉइंग रूम, बेडरूम, ढाँचा, एंट्रेंस/फ़ोयर, डाइनिंग एरिया, बाथरूम, किचन
+raw: Choose<br><em>your spaces.</em>
+= अपने कमरे<br><em>चुनिए।</em>
+Step 3 / Spaces
+= कदम 3 / कमरे
+Toggle the spaces you want — you can change these later. Every space you add is a room in the house.
+= जो कमरे चाहिए, उन्हें चुनिए — बाद में बदल भी सकते हैं। हर जोड़ा गया कमरा घर का एक कमरा बनता है।
+Add or remove spaces any time
+= कमरे कभी भी जोड़ें या हटाएँ
+Living Room
+= लिविंग रूम
+Drawing Room
+= ड्रॉइंग रूम
+Bedroom
+= बेडरूम
+Structure
+= ढाँचा
+Entrance/Foyer
+= एंट्रेंस/फ़ोयर
+Dining Area
+= डाइनिंग एरिया
+Bathroom
+= बाथरूम
+Kitchen
+= किचन
+01 Type
+= 01 टाइप
+02 Name
+= 02 नाम
+03 Spaces
+= 03 कमरे
+
+# ------------------------------------------------------------------ 04 · surface by surface
+04 · Surface by surface
+= 04 · हर हिस्सा, एक-एक करके
+raw: <span>Floor to ceiling,</span></span><span class="ln"><span><em>and everything on them.</em>
+= <span>फ़र्श से छत तक,</span></span><span class="ln"><span><em>और उन पर लगने वाली हर चीज़।</em>
+Open any space and the app lists every surface and item in it, each with its status: not started, shortlisted or finalized. This is the app itself, space by space.
+= कोई भी कमरा खोलिए, ऐप उसका हर हिस्सा और हर सामान दिखाता है, हर एक का स्टेटस: शुरू नहीं हुआ, शॉर्टलिस्ट या फ़ाइनल। यह खुद ऐप है, कमरा-दर-कमरा।
+A recording from the Nirmand app: each space of a project, with its surfaces and items
+= Nirmand ऐप की रिकॉर्डिंग: प्रोजेक्ट का हर कमरा, उसके हिस्सों और सामान के साथ
+Living Room · 26 surfaces
+= लिविंग रूम · 26 हिस्से
+Pause
+= रोकें
+Pause the recording
+= रिकॉर्डिंग रोकें
+Space 01 / 14
+= कमरा 01 / 14
+26 surfaces &amp; items
+= 26 हिस्से और सामान
+raw: <span><b id="sfTotS">14</b> spaces in this project</span><span><b id="sfTotN">208</b> surfaces &amp; items</span><span>Tap a space to jump to it</span>
+= <span>इस प्रोजेक्ट में <b id="sfTotS">14</b> कमरे</span><span><b id="sfTotN">208</b> हिस्से और सामान</span><span>किसी कमरे पर टैप करें, सीधे वहीं पहुँचें</span>
+Spaces in this project
+= इस प्रोजेक्ट के कमरे
+
+# ------------------------------------------------------------------ 05 · reels
+Swipe products, shortlist what you love
+= प्रोडक्ट स्वाइप करें, जो पसंद आए शॉर्टलिस्ट करें
+05 · Reels &amp; shortlist
+= 05 · रील्स और शॉर्टलिस्ट
+raw: Swipe products.<br><em>Shortlist what you love.</em>
+= प्रोडक्ट स्वाइप कीजिए।<br><em>जो पसंद आए, शॉर्टलिस्ट कीजिए।</em>
+{{catalogue.products}} products from {{catalogue.brands}} brands — real products, not just pretty pictures.
+= {{catalogue.brands}} ब्रांड के {{catalogue.products}} प्रोडक्ट — असली प्रोडक्ट, सिर्फ़ सुंदर तस्वीरें नहीं।
+All Accent Wall · 684
+= सारी एक्सेंट वॉल · 684
+Decorative &amp; 3D Wall Panels · 83
+= सजावटी और 3D वॉल पैनल · 83
+Sculptural Plaster Murals · 27
+= प्लास्टर के उभरे म्यूरल · 27
+Apply
+= लगाएँ
+Shortlist
+= शॉर्टलिस्ट
+Spaces
+= कमरे
+Added to shortlist
+= शॉर्टलिस्ट में जुड़ गया
+Swipe for more ↑
+= और देखने के लिए स्वाइप करें ↑
+
+# ------------------------------------------------------------------ 06 · AI preview
+AI preview, see it before you build it
+= AI प्रीव्यू, बनाने से पहले देख लीजिए
+AI preview: the room finished with wood panels, a cove ceiling and a chandelier
+= AI प्रीव्यू: लकड़ी के पैनल, कोव सीलिंग और झूमर के साथ तैयार कमरा
+Your room: the bare room, photographed from the front
+= आपका कमरा: खाली कमरा, सामने से खींची फ़ोटो
+Living Room · Front
+= लिविंग रूम · सामने से
+Hold steady…
+= फ़ोन स्थिर रखें…
+raw: Photo saved<em> · Living Room · Front</em>
+= फ़ोटो सेव हो गई<em> · लिविंग रूम · सामने से</em>
+raw: AI · understanding<em> your room</em>
+= AI · आपके कमरे को<em> समझ रहा है</em>
+Compare your room with the AI preview
+= अपने कमरे की तुलना AI प्रीव्यू से करें
+Drag to compare
+= तुलना के लिए खींचें
+Before
+= पहले
+After · AI preview
+= बाद में · AI प्रीव्यू
+06 · Your real room · AI preview
+= 06 · आपका असली कमरा · AI प्रीव्यू
+raw: Click a photo.<br><em>See it finished.</em>
+= फ़ोटो खींचिए।<br><em>तैयार कमरा देखिए।</em>
+Click a photo of your real room
+= अपने असली कमरे की फ़ोटो खींचिए
+Any angle, any stage of construction. Bare walls are perfect — that is the canvas.
+= किसी भी एंगल से, काम किसी भी स्टेज पर हो। खाली दीवारें सबसे अच्छी हैं — वही कैनवास है।
+AI preview, usually in 20–40 seconds
+= AI प्रीव्यू, आमतौर पर 20–40 सेकंड में
+Your shortlisted finish, rendered onto your own room photo.
+= आपका शॉर्टलिस्ट किया सामान, आपके ही कमरे की फ़ोटो पर लगा हुआ।
+Front · Left · Right · Custom angles
+= सामने · बाएँ · दाएँ · अपना एंगल
+Just this finish · Place it · Full room makeover
+= सिर्फ़ यह सामान · जगह चुनें · पूरे कमरे का मेकओवर
+Understanding your room… 20–40 seconds
+= आपके कमरे को समझ रहा है… 20–40 सेकंड
+Result
+= नतीजा
+Full room makeover · Living Room
+= पूरे कमरे का मेकओवर · लिविंग रूम
+Previewed on the actual room photo. Satisfied · Regenerate · Download · Delete. Saved to My Creations.
+= असली कमरे की फ़ोटो पर बना प्रीव्यू। पसंद आया · दोबारा बनाएँ · डाउनलोड · डिलीट। "माय क्रिएशन्स" में सेव।
+Every AI preview carries a visible “AI preview” label. Colours on a screen can differ from the real product — check a sample at the shop before you buy.
+= हर AI प्रीव्यू पर साफ़ दिखने वाला “AI प्रीव्यू” लेबल होता है। स्क्रीन पर रंग असली प्रोडक्ट से अलग दिख सकते हैं — खरीदने से पहले दुकान पर सैंपल ज़रूर देखें।
+
+# ------------------------------------------------------------------ 07 · catalogue
+raw: <span>Tap a point</span></span><span class="ln"><span><em>on the living room.</em>
+= <span>लिविंग रूम में</span></span><span class="ln"><span><em>किसी पॉइंट पर टैप करें।</em>
+The same room as the AI preview. See which categories and brands cover each part of it. Bathrooms, kitchens, doors, electricals, hardware and more are in the app.
+= वही कमरा जो AI प्रीव्यू में था। देखिए उसके हर हिस्से के लिए कौन-सी कैटेगरी और ब्रांड हैं। बाथरूम, किचन, दरवाज़े, बिजली का सामान, हार्डवेयर और बहुत कुछ ऐप में है।
+Categories in this room
+= इस कमरे की कैटेगरी
+The AI-preview living room: cove-lit ceiling with a chandelier, fluted wood panels, a painted wall, curtains, sofas and a rug
+= AI प्रीव्यू वाला लिविंग रूम: कोव लाइट वाली छत और झूमर, लकड़ी के फ़्लूटेड पैनल, पेंट की हुई दीवार, पर्दे, सोफ़े और कालीन
+A catalogue team in Indore
+= इंदौर में कैटलॉग टीम
+Checked before it goes live
+= ऐप में आने से पहले जाँचा जाता है
+Products
+= प्रोडक्ट
+Brands
+= ब्रांड
+Categories
+= कैटेगरी
+Subcategories
+= सब-कैटेगरी
+categories already stocked
+= कैटेगरी पहले से भरी हुई
+being filled now: electrical, pipes, glass, tools
+= अभी भरी जा रही हैं: बिजली का सामान, पाइप, काँच, औज़ार
+product photos
+= प्रोडक्ट फ़ोटो
+Intake → QC
+= आवक → जाँच
+products are checked by our team before they go live
+= हर प्रोडक्ट ऐप में आने से पहले हमारी टीम जाँचती है
+Some of the brands in the catalogue
+= कैटलॉग के कुछ ब्रांड
+Brand names are trademarks of their owners. They are listed to show which products are in the Nirmand catalogue and do not mean a partnership with or endorsement by the brand.
+= ब्रांड के नाम उनके मालिकों के ट्रेडमार्क हैं। ये सिर्फ़ यह बताने के लिए दिए गए हैं कि Nirmand कैटलॉग में कौन-से प्रोडक्ट हैं; इसका मतलब ब्रांड के साथ साझेदारी या उनकी सिफ़ारिश नहीं है।
+
+# ------------------------------------------------------------------ 08 · family and experts
+Ask your family, decide together
+= परिवार से पूछिए, मिलकर तय कीजिए
+raw: <span>Ask your family.</span></span><span class="ln"><span><em>Decide together.</em>
+= <span>परिवार से पूछिए।</span></span><span class="ln"><span><em>मिलकर तय कीजिए।</em>
+Share a shortlisted item, collect opinions and approvals, then finalize — with everyone on board.
+= शॉर्टलिस्ट की हुई चीज़ शेयर कीजिए, सबकी राय और हाँ लीजिए, फिर फ़ाइनल कीजिए — सबको साथ लेकर।
+2 approved · 1 suggestion
+= 2 की हाँ · 1 सुझाव
+Asked on 6 decisions · replied 2 times
+= 6 फ़ैसलों पर पूछा · 2 बार जवाब
+Finalized · Living Room · Accent Wall
+= फ़ाइनल · लिविंग रूम · एक्सेंट वॉल
+Living room accent wall — V-Groove light grey. Kaisa lage?
+= लिविंग रूम की एक्सेंट वॉल — V-ग्रूव, हल्का ग्रे। कैसा लगा?
+You · Living Room · Accent Wall
+= आप · लिविंग रूम · एक्सेंट वॉल
+M
+= म
+Acha nhi h… thoda plain lag raha
+= अच्छा नहीं है… थोड़ा सादा लग रहा
+Mummy · Family
+= मम्मी · परिवार
+P
+= प
+Mujhe pasand aaya 👍 TV ke peeche achha lagega
+= मुझे पसंद आया 👍 TV के पीछे अच्छा लगेगा
+Papa · Project owner
+= पापा · प्रोजेक्ट के मालिक
+C
+= ठ
+Approved — budget me hai
+= मंज़ूर — बजट में है
+Contractor · Turnkey
+= ठेकेदार · टर्नकी
+App screen: family voice, every product asked and answered
+= ऐप की स्क्रीन: फ़ैमिली वॉइस, हर प्रोडक्ट पर सवाल और जवाब
+raw: Your experts,<br><em>on the same page.</em>
+= आपके एक्सपर्ट,<br><em>एक ही पन्ने पर।</em>
+Invite them to your project — they see the same spaces, the same finalized items, the same records.
+= उन्हें अपने प्रोजेक्ट में बुलाइए — उन्हें वही कमरे, वही फ़ाइनल सामान, वही हिसाब दिखता है।
+Your contractor
+= आपके ठेकेदार
+Project contractor · Turnkey / Main
+= प्रोजेक्ट के ठेकेदार · टर्नकी / मेन
+E
+= इ
+Your electrician
+= आपके इलेक्ट्रीशियन
+Technician · Comes on Today
+= कारीगर · आज आएँगे
+Invite your architect
+= अपने आर्किटेक्ट को बुलाइए
+Family · Staff · Vendors
+= परिवार · स्टाफ़ · दुकानदार
+My Site → Contractors
+= मेरी साइट → ठेकेदार
+Call · WhatsApp
+= कॉल · व्हाट्सऐप
+Record a work issue
+= काम की शिकायत दर्ज करें
+App screen: your contractor's page, with Turnkey / Main Contractor, the payments ledger and Record a work issue
+= ऐप की स्क्रीन: आपके ठेकेदार का पेज, टर्नकी / मेन ठेकेदार, भुगतान का खाता और काम की शिकायत दर्ज करने का बटन
+together
+= साथ-साथ
+
+# ------------------------------------------------------------------ 09 · my selections
+My Selections, your construction diary
+= माय सिलेक्शन्स, आपके घर बनने की डायरी
+raw: <span>Your construction</span></span><span class="ln"><span><em>diary.</em>
+= <span>आपके घर बनने की</span></span><span class="ln"><span><em>डायरी।</em>
+Visit any shop, note its rate for an item you have shortlisted, attach the bill. Nirmand keeps your best rates — the cheapest quote per item, across all categories.
+= किसी भी दुकान पर जाइए, शॉर्टलिस्ट की हुई चीज़ का रेट लिख लीजिए, बिल लगा दीजिए। Nirmand आपके सबसे अच्छे रेट संभालकर रखता है — हर कैटेगरी में, हर चीज़ का सबसे सस्ता भाव।
+Your Best Rates
+= आपके सबसे अच्छे रेट
+Cheapest quote per item, across all categories.
+= हर कैटेगरी में, हर चीज़ का सबसे सस्ता भाव।
+Browse by category · 79 items
+= कैटेगरी के हिसाब से देखें · 79 चीज़ें
+Flooring 14 · Walls &amp; Paints 18 · Bathroom 3 · Doors &amp; Windows 3 · Electrical &amp; Lighting 1 · Furniture &amp; Storage 27
+= फ़्लोरिंग 14 · दीवार और पेंट 18 · बाथरूम 3 · दरवाज़े और खिड़कियाँ 3 · बिजली और लाइटिंग 1 · फ़र्नीचर और स्टोरेज 27
+Add a rate
+= रेट जोड़ें
+Pick the shop, type the rate per sq.ft or unit, add a note — discount, what's included — and choose who can see it: only me, family, or everyone.
+= दुकान चुनिए, प्रति वर्ग फ़ुट या प्रति नग रेट लिखिए, नोट जोड़िए — छूट, किस चीज़ के साथ क्या मिल रहा है — और चुनिए कौन देख सकता है: सिर्फ़ मैं, परिवार, या सब।
+Documents &amp; site drawings
+= कागज़ात और साइट के नक्शे
+All your project papers in one place: sale deed, plans, bills and receipts. Floor plans, elevations and layouts as PDF, photo or camera.
+= प्रोजेक्ट के सारे कागज़ एक जगह: रजिस्ट्री, नक्शे, बिल और रसीदें। फ़्लोर प्लान, एलिवेशन और लेआउट PDF, फ़ोटो या कैमरे से।
+Shortlisted in 1 space · Entrance/Foyer
+= 1 कमरे में शॉर्टलिस्ट · एंट्रेंस/फ़ोयर
+Vendor rates · Add a rate
+= दुकानों के रेट · रेट जोड़ें
+Only me · Family · Everyone
+= सिर्फ़ मैं · परिवार · सब
+App screen: My Selections — your construction diary, best rates and browse by category
+= ऐप की स्क्रीन: माय सिलेक्शन्स — आपकी डायरी, सबसे अच्छे रेट और कैटेगरी के हिसाब से सामान
+App screen: Item Rates — add a shop's rate from your visit
+= ऐप की स्क्रीन: आइटम रेट — दुकान पर जाकर उसका रेट जोड़ें
+App screen: Add a rate — vendor, rate per sq.ft, note, who can see it
+= ऐप की स्क्रीन: रेट जोड़ें — दुकान, प्रति वर्ग फ़ुट रेट, नोट, कौन देख सकता है
+
+# ------------------------------------------------------------------ 10 · expenses
+Every rupee, tracked
+= हर रुपये का हिसाब
+raw: <span>Every rupee,</span></span><span class="ln"><span><em>tracked.</em>
+= <span>हर रुपये का</span></span><span class="ln"><span><em>हिसाब।</em>
+Site material, contractor payments, bills and invoices — your own record of where the money went.
+= साइट का सामान, ठेकेदार को दिया पैसा, बिल और इनवॉइस — पैसा कहाँ गया, इसका आपका अपना हिसाब।
+spent on this project
+= इस प्रोजेक्ट पर खर्च
+Shops ₹2,14,500 · Contractors ₹1,50,000 · Site expenses ₹1,18,000
+= दुकानें ₹2,14,500 · ठेकेदार ₹1,50,000 · साइट का खर्च ₹1,18,000
+Recent entries
+= हाल की एंट्री
+Gupta Tiles &amp; Sanitary
+= गुप्ता टाइल्स एंड सेनेटरी
+Vitrified tiles · 42 boxes
+= विट्रिफ़ाइड टाइल्स · 42 डिब्बे
+Main contractor
+= मुख्य ठेकेदार
+Ground floor slab · UPI
+= ग्राउंड फ़्लोर की छत · UPI
+Verma Steel House
+= वर्मा स्टील हाउस
+TMT bars · 1.2 tonne
+= TMT सरिया · 1.2 टन
+Add new item · From shortlist
+= नई चीज़ जोड़ें · शॉर्टलिस्ट से
+Photo of bill · Attach file
+= बिल की फ़ोटो · फ़ाइल लगाएँ
+Saved
+= सेव हो गया
+App screen: expenses for shops, contractors and site
+= ऐप की स्क्रीन: दुकानों, ठेकेदारों और साइट का खर्च
+App screen: site materials with the bill photo
+= ऐप की स्क्रीन: साइट का सामान, बिल की फ़ोटो के साथ
+App screen: add site material, with the bill attached
+= ऐप की स्क्रीन: साइट का सामान जोड़ें, बिल लगाकर
+
+# ------------------------------------------------------------------ 11 · pricing (home section and the pricing partial)
+raw: Start free.<br><em>Pay only for what you use.</em>
+= फ़्री में शुरू कीजिए।<br><em>पैसे सिर्फ़ उसके, जो इस्तेमाल करें।</em>
+raw: Planning, browsing, shortlisting and your records are free. You pay for two things only, and both are for one project: <b>Bricks</b> for AI previews, and <b>Pro</b> to lift the Free-plan limits for {{pricing.pro.days}} days. No subscriptions, no auto-renewal.
+= प्लानिंग, प्रोडक्ट देखना, शॉर्टलिस्ट करना और अपना हिसाब रखना फ़्री है। पैसे सिर्फ़ दो चीज़ों के लगते हैं, और दोनों एक प्रोजेक्ट के लिए होती हैं: AI प्रीव्यू के लिए <b>ब्रिक्स</b>, और {{pricing.pro.days}} दिन तक फ़्री प्लान की सीमाएँ हटाने के लिए <b>प्रो</b>। न कोई सब्सक्रिप्शन, न अपने-आप रिन्यू।
+Bricks
+= ब्रिक्स
+for AI previews
+= AI प्रीव्यू के लिए
+raw: 1 Brick = 1 AI preview of a product on a photo of your own room. A Final Look, which puts several approved products into one image, uses <!--each pricing.final_look as t-->{{t.bricks}} Bricks at {{t.label}}, <!--/each t-->by size. Bricks are bought for one project and never expire.
+= 1 ब्रिक = आपके कमरे की फ़ोटो पर किसी प्रोडक्ट का 1 AI प्रीव्यू। फ़ाइनल लुक, जिसमें कई मंज़ूर प्रोडक्ट एक ही तस्वीर में आते हैं, साइज़ के हिसाब से <!--each pricing.final_look as t-->{{t.label}} पर {{t.bricks}} ब्रिक्स, <!--/each t-->लेता है। ब्रिक्स एक प्रोजेक्ट के लिए खरीदे जाते हैं और कभी ख़त्म (एक्सपायर) नहीं होते।
+{{k.name}}
+= {{k.name_hi}}
+{{k.tag_line}}
+= {{k.tag_line_hi}}
+{{k.per_brick}} per Brick
+= {{k.per_brick}} प्रति ब्रिक
+raw: Buy {{k.name}} in the app<span class="sr">: {{k.bricks}} Bricks, on Google Play</span>
+= ऐप में {{k.name_hi}} खरीदें<span class="sr">: {{k.bricks}} ब्रिक्स, Google Play पर</span>
+{{pricing.free.first_project_bricks}} free Bricks on your first project
+= पहले प्रोजेक्ट पर {{pricing.free.first_project_bricks}} ब्रिक्स फ़्री
+A failed preview returns its Brick automatically
+= प्रीव्यू न बने तो उसका ब्रिक अपने-आप वापस
+Bricks never expire
+= ब्रिक्स कभी एक्सपायर नहीं होते
+Savings are against the Entry pack's price per Brick
+= बचत एंट्री पैक के प्रति ब्रिक दाम के मुकाबले है
+Pro
+= प्रो
+for one project
+= एक प्रोजेक्ट के लिए
+One project, {{pricing.pro.days}} days, no Free-plan limits. Pay once; renew only if you want to.
+= एक प्रोजेक्ट, {{pricing.pro.days}} दिन, फ़्री प्लान की कोई सीमा नहीं। एक बार भुगतान; रिन्यू तभी, जब आप चाहें।
+per project · {{pricing.pro.days}} days
+= प्रति प्रोजेक्ट · {{pricing.pro.days}} दिन
+Everything in Free, without the limits
+= फ़्री प्लान की हर चीज़, बिना सीमा के
+Unlimited documents, bills, receipts, expenses and work issues
+= अनगिनत कागज़ात, बिल, रसीदें, खर्च और काम की शिकायतें
+Up to {{pricing.pro.family}} family members, unlimited Family Voice groups
+= परिवार के {{pricing.pro.family}} लोग तक, फ़ैमिली वॉइस ग्रुप जितने चाहें
+Download and share everything you create
+= जो भी बनाएँ, डाउनलोड और शेयर करें
+Create more projects while Pro is active
+= प्रो चालू रहते और प्रोजेक्ट बनाएँ
+raw: <b>+{{pricing.pro.bonus_bricks}} Bricks</b> with every Pro payment
+= हर प्रो भुगतान के साथ <b>+{{pricing.pro.bonus_bricks}} ब्रिक्स</b>
+raw: Get Pro in the app<span class="sr">, on Google Play</span>
+= ऐप में प्रो लें<span class="sr">, Google Play पर</span>
+raw: No auto-renewal. Renew early and the new {{pricing.pro.days}} days are added to what is left. When Pro ends, nothing is deleted; the project goes back to the Free limits. Purchases are final, except for failed or duplicate payments: see the <a href="/refund-policy">refund policy</a>.
+= अपने-आप रिन्यू नहीं होता। पहले रिन्यू करें तो नए {{pricing.pro.days}} दिन बचे हुए दिनों में जुड़ जाते हैं। प्रो ख़त्म होने पर कुछ भी डिलीट नहीं होता; प्रोजेक्ट फ़्री प्लान की सीमाओं पर लौट आता है। खरीदारी वापस नहीं होती, सिवाय फ़ेल या दोहरे भुगतान के: <a href="/refund-policy">रिफ़ंड पॉलिसी</a> देखें (अंग्रेज़ी में)।
+Show plan
+= प्लान दिखाएँ
+Free
+= फ़्री
+Projects
+= प्रोजेक्ट
+Create more projects while Pro is active on any of them
+= किसी भी प्रोजेक्ट पर प्रो चालू हो, तो और प्रोजेक्ट बनाएँ
+Family members
+= परिवार के लोग
+Up to {{pricing.free.family}}
+= {{pricing.free.family}} तक
+Up to {{pricing.pro.family}} family members. Contractors and architects are never counted
+= परिवार के {{pricing.pro.family}} लोग तक। ठेकेदार और आर्किटेक्ट गिने नहीं जाते
+Family Voice groups
+= फ़ैमिली वॉइस ग्रुप
+Up to {{pricing.free.per_module}}
+= {{pricing.free.per_module}} तक
+Unlimited Family Voice groups with your family, contractors and architects
+= परिवार, ठेकेदार और आर्किटेक्ट के साथ जितने चाहें फ़ैमिली वॉइस ग्रुप
+Documents
+= कागज़ात
+{{pricing.free.per_module}} per category
+= हर कैटेगरी में {{pricing.free.per_module}}
+Upload and organise unlimited documents
+= जितने चाहें कागज़ात अपलोड करें और सजाकर रखें
+Shop quotations
+= दुकानों के कोटेशन
+Unlimited shop quotations to compare before you buy
+= खरीदने से पहले मिलान के लिए जितने चाहें कोटेशन
+Material bills &amp; challans
+= सामान के बिल और चालान
+Unlimited bills, delivery challans and photos when material reaches the site
+= साइट पर सामान पहुँचे तो जितने चाहें बिल, डिलीवरी चालान और फ़ोटो
+Shop payment receipts
+= दुकानों के भुगतान की रसीदें
+Unlimited shop payment receipts for clear accounts
+= साफ़ हिसाब के लिए जितनी चाहें भुगतान रसीदें
+Contractor &amp; architect accounts
+= ठेकेदार और आर्किटेक्ट का हिसाब
+Unlimited contractor and architect bills and payment receipts
+= ठेकेदार और आर्किटेक्ट के जितने चाहें बिल और भुगतान रसीदें
+Work issues
+= काम की शिकायतें
+Record and follow up unlimited work issues with contractors and architects
+= ठेकेदार और आर्किटेक्ट के साथ जितनी चाहें शिकायतें दर्ज करें और उन पर नज़र रखें
+Daily expenses
+= रोज़ का खर्च
+Unlimited day-to-day expenses, organised
+= रोज़ के जितने चाहें खर्च, व्यवस्थित
+Downloads &amp; sharing
+= डाउनलोड और शेयर
+Locked
+= बंद
+Bonus Bricks
+= बोनस ब्रिक्स
++{{pricing.pro.bonus_bricks}} Bricks with every Pro payment
+= हर प्रो भुगतान के साथ +{{pricing.pro.bonus_bricks}} ब्रिक्स
+Free limits are per project. Everything you add stays when a limit is reached or Pro ends.
+= फ़्री की सीमाएँ हर प्रोजेक्ट के लिए अलग हैं। सीमा पूरी हो या प्रो ख़त्म हो, जो कुछ जोड़ा है वह बना रहता है।
+{{pricing.buy_line}} {{pricing.price_note}}
+= {{hi.buy_line}} {{hi.price_note}}
+raw: All plan details, how buying works and FAQs <span aria-hidden="true">→</span>
+= सारे प्लान, खरीदने का तरीका और सवाल-जवाब (अंग्रेज़ी में) <span aria-hidden="true">→</span>
+
+# ------------------------------------------------------------------ 12 · get the app
+Your next chapter
+= आपका अगला अध्याय
+raw: <span>Let's build</span></span><span class="ln"><span><em>your home.</em>
+= <span>चलिए, बनाते हैं</span></span><span class="ln"><span><em>आपका घर।</em>
+raw: Contact us <span aria-hidden="true">→</span>
+= संपर्क करें <span aria-hidden="true">→</span>
+Copy
+= कॉपी
+{{company.hours}}
+= {{company.hours_hi}}
+iPhone
+= आईफ़ोन
+Coming soon
+= जल्द आ रहा है
+
+# ------------------------------------------------------------------ footer
+Nirmand home page
+= Nirmand होम पेज
+raw: <p>Email: <a
+= <p>ईमेल: <a
+raw: <p>Phone: <a
+= <p>फ़ोन: <a
+raw: <p>Registered office: {{company.office_full}}</p>
+= <p>रजिस्टर्ड ऑफ़िस: {{company.office_full}}</p>
+Product
+= प्रोडक्ट
+Expenses
+= खर्च
+Pricing &amp; plans
+= दाम और प्लान (अंग्रेज़ी में)
+Company
+= कंपनी
+About Nirmand
+= Nirmand के बारे में
+Contact us
+= संपर्क करें
+Help &amp; FAQs
+= मदद और सवाल-जवाब
+Nirmand News
+= Nirmand न्यूज़
+Nirmand News Indore
+= Nirmand न्यूज़ इंदौर
+raw: <div><h3>Policies</h3><ul>
+= <div><h3>नीतियाँ (अंग्रेज़ी में)</h3><ul>
+Privacy policy
+= प्राइवेसी पॉलिसी
+Terms of use
+= इस्तेमाल की शर्तें
+Cancellation &amp; refunds
+= कैंसलेशन और रिफ़ंड
+Delivery policy
+= डिलीवरी पॉलिसी
+Delete account &amp; data
+= अकाउंट और डेटा डिलीट करें
+Grievance redressal
+= शिकायत निवारण
+AI content policy
+= AI कंटेंट पॉलिसी
+Community guidelines
+= कम्युनिटी के नियम
+Made in Indore
+= इंदौर में बना
+raw: <span class="ft-lang"><a href="/hi" lang="hi" hreflang="hi-IN">हिन्दी</a> / <b>English</b></span>
+= <span class="ft-lang"><b>हिन्दी</b> / <a href="/" lang="en" hreflang="en-IN">English</a></span>
+Google Play and the Google Play logo are trademarks of Google LLC.
+= Google Play और Google Play लोगो, Google LLC के ट्रेडमार्क हैं।
+
+# ------------------------------------------------------------------ overlays (walkthrough)
+App walkthrough
+= ऐप का वीडियो
+raw: <span><b>Nirmand</b> · The walkthrough</span>
+= <span><b>Nirmand</b> · ऐप का वीडियो</span>
+Play
+= चलाएँ
+Floor plan
+= घर का नक्शा
+Floors
+= मंज़िलें
+Surface
+= हिस्सा
+Previous surface
+= पिछला हिस्सा
+Next surface
+= अगला हिस्सा
+raw: <span aria-hidden="true">←</span> Surfaces</button>
+= <span aria-hidden="true">←</span> हिस्से</button>
+
+# ------------------------------------------------------------------ scripts: words that the page writes while you scroll
+js: Focused · tap to click
+= फ़ोकस हो गया · फ़ोटो खींचने के लिए टैप करें
+js: Hold steady…
+= फ़ोन स्थिर रखें…
+raw: </i>Camera · Living Room · Front'
+= </i>कैमरा · लिविंग रूम · सामने से'
+raw: </i>Ready · 32 seconds'
+= </i>तैयार · 32 सेकंड'
+raw: </i>Understanding your room… 20–40 seconds'
+= </i>आपके कमरे को समझ रहा है… 20–40 सेकंड'
+js: Copied
+= कॉपी हो गया
+js: Select
+= चुनें
+js: Copy
+= कॉपी
+js: Pause
+= रोकें
+js: Play
+= चलाएँ
+js: Pause the recording
+= रिकॉर्डिंग रोकें
+js: Play the recording
+= रिकॉर्डिंग चलाएँ
+raw: '</b> items</span></li>'
+= '</b> चीज़ें</span></li>'
+raw: ' · '+s[1].length+' surfaces & items'
+= ' · '+s[1].length+' हिस्से और सामान'
+raw: 'Space '+(i<9?'0':'')
+= 'कमरा '+(i<9?'0':'')
+raw: '<br><em>'+s[1].length+' surfaces &amp; items</em>'
+= '<br><em>'+s[1].length+' हिस्से और सामान</em>'
+raw: s[1].length+' surfaces &amp; items</span><span class="chip">Open the app to see every one</span>'
+= s[1].length+' हिस्से और सामान</span><span class="chip">हर एक देखने के लिए ऐप खोलिए</span>'
+
+# reels (product name, then where it goes)
+js: Textured plaster finish, warm grey
+= टेक्सचर वाला प्लास्टर फ़िनिश, गर्म ग्रे
+js: Accent wall · Texture paint
+= एक्सेंट वॉल · टेक्सचर पेंट
+js: Fluted panel with brass inlay
+= पीतल की पट्टी वाला फ़्लूटेड पैनल
+js: Accent wall · Louver panels & wall mouldings
+= एक्सेंट वॉल · लूवर पैनल और वॉल मोल्डिंग
+js: Watercolour mural, wine to blush
+= वॉटरकलर म्यूरल, गहरे लाल से हल्के गुलाबी तक
+js: Accent wall · Murals
+= एक्सेंट वॉल · म्यूरल
+js: Mirror cladding with metal lines
+= धातु की लाइनों वाली मिरर क्लैडिंग
+js: Accent wall · Mirror cladding
+= एक्सेंट वॉल · मिरर क्लैडिंग
+js: Upholstered art-deco panels with brass
+= पीतल के साथ गद्देदार आर्ट-डेको पैनल
+js: Accent wall · Fabric panels
+= एक्सेंट वॉल · फ़ैब्रिक पैनल
+js: Dark wood slat wall
+= गहरी लकड़ी की पट्टियों वाली दीवार
+js: Accent wall · Louver panels
+= एक्सेंट वॉल · लूवर पैनल
+js: Sculpted stone relief, root pattern
+= जड़ों के डिज़ाइन वाली उभरी पत्थर की नक्काशी
+js: Accent wall · 3D wall panels
+= एक्सेंट वॉल · 3D वॉल पैनल
+
+# the catalogue room: points on the AI-preview living room
+js: Ceiling & lighting
+= छत और लाइटिंग
+js: False ceiling, cove lights, chandeliers, spotlights and fans.
+= फ़ॉल्स सीलिंग, कोव लाइट, झूमर, स्पॉटलाइट और पंखे।
+js: Wall panels & laminates
+= वॉल पैनल और लैमिनेट
+js: Fluted panels, louvres, laminates, veneers and decorative sheets.
+= फ़्लूटेड पैनल, लूवर, लैमिनेट, विनियर और सजावटी शीट।
+js: Paints
+= पेंट
+js: Interior emulsions, textures, wood finishes and primers.
+= इंटीरियर इमल्शन, टेक्सचर, लकड़ी के फ़िनिश और प्राइमर।
+js: Windows & curtains
+= खिड़कियाँ और पर्दे
+raw: 'uPVC and aluminium windows, sheer and blackout curtains, blinds.'
+= 'uPVC और एल्युमिनियम की खिड़कियाँ, झीने और ब्लैकआउट पर्दे, ब्लाइंड्स।'
+js: Furniture & decor
+= फ़र्नीचर और सजावट
+js: Sofas, centre tables, rugs, lamps and mattresses.
+= सोफ़े, सेंटर टेबल, कालीन, लैंप और गद्दे।
+js: Marble, tiles & flooring
+= मार्बल, टाइल्स और फ़्लोरिंग
+js: Italian and Indian marble, vitrified tiles, wooden and stone flooring.
+= इटैलियन और भारतीय मार्बल, विट्रिफ़ाइड टाइल्स, लकड़ी और पत्थर की फ़्लोरिंग।
+
+# 04 · the spaces of the recorded project, what each holds, and the surfaces and items in them
+js: Living Room
+= लिविंग रूम
+js: Drawing Room
+= ड्रॉइंग रूम
+js: Bedroom
+= बेडरूम
+js: Entrance/Foyer
+= एंट्रेंस/फ़ोयर
+js: Dining Area
+= डाइनिंग एरिया
+js: Bathroom
+= बाथरूम
+js: Kitchen
+= किचन
+js: Pooja Room
+= पूजा घर
+js: Washing Area
+= धुलाई की जगह
+js: Store Room
+= स्टोर रूम
+js: Lobby / Passage / Corridor
+= लॉबी / गलियारा
+js: Staircase
+= सीढ़ियाँ
+js: Balcony
+= बालकनी
+js: Terrace
+= टैरेस
+js: Floor to ceiling, sofa to TV unit: every surface and item, each with its status.
+= फ़र्श से छत तक, सोफ़े से TV यूनिट तक: हर हिस्सा और हर सामान, अपने स्टेटस के साथ।
+js: Sofa, centre table and shelving, with the floor, walls and ceiling around them.
+= सोफ़ा, सेंटर टेबल और शेल्फ़, आसपास के फ़र्श, दीवार और छत के साथ।
+js: Bed, wardrobe and dressing table, plus every wall, light and window.
+= बेड, अलमारी और ड्रेसिंग टेबल, साथ में हर दीवार, लाइट और खिड़की।
+js: The first impression: door, lighting, mirror, console and waterproofing.
+= पहली नज़र: दरवाज़ा, लाइटिंग, शीशा, कंसोल और वॉटरप्रूफ़िंग।
+js: Dining table and crockery unit, with the walls, lights and fans.
+= डाइनिंग टेबल और क्रॉकरी यूनिट, दीवारों, लाइट और पंखों के साथ।
+js: WC, wash basin, shower and bathtub: fittings and surfaces together.
+= WC, वॉश बेसिन, शावर और बाथटब: फ़िटिंग और फ़र्श-दीवार साथ में।
+js: Countertop, cabinets, sink, hob and chimney, with the floor and walls.
+= स्लैब, कैबिनेट, सिंक, चूल्हा और चिमनी, फ़र्श और दीवारों के साथ।
+js: Mandir unit, accent wall and lighting.
+= मंदिर, एक्सेंट वॉल और लाइटिंग।
+js: Wash basin, exhaust fan and the surfaces around them.
+= वॉश बेसिन, एग्ज़ॉस्ट फ़ैन और आसपास के हिस्से।
+js: Shelving and storage, with the door and lighting.
+= शेल्फ़ और स्टोरेज, दरवाज़े और लाइटिंग के साथ।
+js: Accent wall, mirror, wall art and a console.
+= एक्सेंट वॉल, शीशा, वॉल आर्ट और कंसोल।
+js: Stairs, railing and the walls that rise with them.
+= सीढ़ियाँ, रेलिंग और उनके साथ ऊपर जाती दीवारें।
+js: Railing, planters and outdoor furniture.
+= रेलिंग, गमले और बाहर का फ़र्नीचर।
+js: Pergola, outdoor lighting and planters.
+= पर्गोला, बाहर की लाइटिंग और गमले।
+js: Floor
+= फ़र्श
+js: Walls
+= दीवारें
+js: Wall
+= दीवार
+js: Accent Wall
+= एक्सेंट वॉल
+js: Ceiling
+= छत
+js: Door
+= दरवाज़ा
+js: Door Hardware
+= दरवाज़े का हार्डवेयर
+js: Door Frame
+= चौखट
+js: Door lock
+= दरवाज़े का ताला
+js: Window
+= खिड़की
+js: Window Frame
+= खिड़की की फ़्रेम
+js: Mirror
+= शीशा
+js: Curtains & Blinds
+= पर्दे और ब्लाइंड्स
+js: Main Lighting
+= मुख्य लाइट
+js: Accent Lighting
+= सजावटी लाइट
+js: Outdoor Lighting
+= बाहर की लाइट
+js: Grills
+= ग्रिल
+js: Sofa
+= सोफ़ा
+js: Ceiling Fan
+= छत का पंखा
+js: Exhaust Fan
+= एग्ज़ॉस्ट फ़ैन
+js: Pedestal & Tower Fans
+= स्टैंड और टावर पंखे
+js: Cabinet
+= कैबिनेट
+js: TV Unit
+= TV यूनिट
+js: Center Table
+= सेंटर टेबल
+js: Console / Side Table
+= कंसोल / साइड टेबल
+js: Shelving / Storage Unit
+= शेल्फ़ / स्टोरेज यूनिट
+js: Wall Decor / Art
+= दीवार की सजावट / आर्ट
+js: Indoor Plants
+= घर के पौधे
+js: Rug / Floor Mat
+= कालीन / दरी
+js: Wardrobe
+= अलमारी
+js: Wardrobe Hardware
+= अलमारी का हार्डवेयर
+js: Bed
+= बेड
+js: Dressing Table
+= ड्रेसिंग टेबल
+js: Study / Work Desk
+= पढ़ाई / काम की टेबल
+js: Waterproofing
+= वॉटरप्रूफ़िंग
+js: Stairs
+= सीढ़ियाँ
+js: Vanity Unit
+= वैनिटी यूनिट
+js: Crockery / Display Unit
+= क्रॉकरी / डिस्प्ले यूनिट
+js: Wash Basin on Countertop
+= काउंटरटॉप पर वॉश बेसिन
+js: Wash Basin
+= वॉश बेसिन
+js: Washbasin Countertop
+= वॉश बेसिन का काउंटरटॉप
+js: Dining Table
+= डाइनिंग टेबल
+js: Water Closets (WC)
+= टॉयलेट सीट (WC)
+js: Shower System
+= शावर सिस्टम
+js: Bathtubs
+= बाथटब
+js: Urinals
+= यूरिनल
+js: Ventilation Duct Frame
+= वेंटिलेशन डक्ट की फ़्रेम
+js: Countertop
+= काउंटरटॉप
+js: Kitchen Sink
+= किचन सिंक
+js: Serving Counter
+= सर्विंग काउंटर
+js: Kitchen Faucet
+= किचन का नल
+js: Chimney
+= चिमनी
+js: Hob / Cooktop
+= चूल्हा / कुकटॉप
+js: Pooja / Mandir Unit
+= पूजा / मंदिर यूनिट
+js: Railing
+= रेलिंग
+js: Planters & Pots
+= गमले
+js: Outdoor Furniture
+= बाहर का फ़र्नीचर
+js: Pergola / Shade Structure
+= पर्गोला / छाया का ढाँचा

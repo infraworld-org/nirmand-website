@@ -65,6 +65,8 @@ function buildContext() {
       per_brick: `₹${(k.price / k.bricks).toFixed(2)}`,
       save_pct: save > 0 ? String(save) : '',
       tag_line: [k.tag, save > 0 ? `Save ${save}%` : ''].filter(Boolean).join(' · '),
+      name_hi: k.name_hi || '',
+      tag_line_hi: [k.tag_hi, save > 0 ? `${save}% बचत` : ''].filter(Boolean).join(' · '),
       best: k.tag === 'Best value' ? 'yes' : '',
       starter: i === 0 ? 'yes' : '',
     };
@@ -97,10 +99,20 @@ function buildContext() {
       pro: { ...p.pro, price_fmt: inr(p.pro.price) },
       free: p.free,
       final_look: p.final_look,
-      price_note: 'Prices shown are the final amount you pay. Nothing more is added at checkout.',
+      // Purchases happen only inside the app, on Google Play (founder, 16 Dec 2026). One line, used
+      // on the home page, pricing, help and the /buy fallback; the website checkout stays off.
+      buy_line: 'Buy Bricks and Pro inside the Nirmand app on Google Play. Prices are the same as shown here.',
+      price_note: 'Prices shown are the final amount you pay on Google Play.',
     },
     build: { date: iso(today), year: String(today.getUTCFullYear()) },
-    org_jsonld: orgJsonLd(c, o, officeComplete),
+    seo: cfg.seo || {},
+    // The Hindi home page (/hi): its own words for the lines that come from this config.
+    hi: {
+      buy_line: 'ब्रिक्स और प्रो, Google Play पर Nirmand ऐप के अंदर खरीदें। दाम वही हैं जो यहाँ दिखाए गए हैं।',
+      price_note: 'यहाँ दिखाया गया दाम ही Google Play पर आपका पूरा भुगतान है।',
+    },
+    org_jsonld_hi: orgJsonLd(c, o, officeComplete, { path: '/hi', lang: 'hi-IN', title: cfg.seo?.hi?.title, description: cfg.seo?.hi?.description }),
+    org_jsonld: orgJsonLd(c, o, officeComplete, { path: '/', lang: 'en-IN', title: cfg.seo?.home?.title, description: cfg.seo?.home?.description }),
   };
 }
 
@@ -131,9 +143,15 @@ function qrSvg(text) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size * 6}" height="${size * 6}" shape-rendering="crispEdges"><title>Nirmand on Google Play</title><rect width="${size}" height="${size}" fill="#fff"/><path fill="#000" d="${d}"/></svg>\n`;
 }
 
-function orgJsonLd(c, o, officeComplete) {
+// Company profiles that are the company itself. news_instagram_indore is a news page, not the
+// company's profile, so it is linked in the footer but never listed in sameAs.
+const SAME_AS_KEYS = ['instagram', 'linkedin', 'youtube', 'x', 'facebook', 'google_business'];
+// Play lists Nirmand under House & Home; HomeApplication is the schema.org / Google value for it.
+const PLAY_CATEGORY = 'HomeApplication';
+
+function orgJsonLd(c, o, officeComplete, pageInfo) {
   const site = cfg.site.url;
-  const sameAs = Object.values(cfg.social).filter((v) => typeof v === 'string' && /^https?:\/\//.test(v));
+  const sameAs = SAME_AS_KEYS.map((k) => cfg.social?.[k]).filter((v) => typeof v === 'string' && /^https:\/\/\S+$/.test(v));
   const support = { '@type': 'ContactPoint', contactType: 'customer support', email: c.email, areaServed: 'IN', availableLanguage: ['en', 'hi'] };
   if (c.phone) support.telephone = c.phone;
   const address = { '@type': 'PostalAddress', addressLocality: o.city, addressRegion: o.state, addressCountry: 'IN' };
@@ -146,7 +164,7 @@ function orgJsonLd(c, o, officeComplete) {
     '@id': `${site}/#org`,
     name: c.brand,
     legalName: c.legal_name,
-    alternateName: ['Nirmaan', 'Nirman'],
+    alternateName: ['Nirmand App', 'Nirmand India', 'निर्मांड'],
     url: `${site}/`,
     logo: `${site}/assets/img/logo-ink.png`,
     email: c.email,
@@ -157,8 +175,36 @@ function orgJsonLd(c, o, officeComplete) {
   if (c.phone) org.telephone = c.phone;
   if (c.cin) org.identifier = { '@type': 'PropertyValue', propertyID: 'CIN', value: c.cin };
   if (sameAs.length) org.sameAs = sameAs;
-  const website = { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: c.brand, publisher: { '@id': `${site}/#org` }, inLanguage: 'en-IN' };
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, website] }).replace(/</g, '\\u003c');
+  const website = { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: c.brand, publisher: { '@id': `${site}/#org` }, inLanguage: ['en-IN', 'hi-IN'] };
+  const graph = [org, website];
+  if (cfg.app.android_url) {
+    graph.push({
+      '@type': 'MobileApplication',
+      '@id': `${site}/#app`,
+      name: c.brand,
+      operatingSystem: 'Android',
+      applicationCategory: PLAY_CATEGORY,
+      installUrl: cfg.app.android_url,
+      url: cfg.app.android_url,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      publisher: { '@id': `${site}/#org` },
+    });
+  }
+  if (pageInfo) {
+    const url = `${site}${pageInfo.path}`;
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: pageInfo.title,
+      description: pageInfo.description,
+      inLanguage: pageInfo.lang,
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': `${site}/#org` },
+      mainEntity: { '@id': `${site}/#app` },
+    });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 const ctx = buildContext();
 
@@ -326,6 +372,114 @@ for (const [file, slug] of [
   pages.push({ slug, file, html, meta: { sitemap: true, priority: slug ? '0.8' : '1.0' } });
 }
 
+// ------------------------------------------------- the Hindi home page (/hi)
+// The same film page, in Hindi. src/index.html (with its partials) goes through the pairs in
+// src/hi/home.hi.txt (English line, then "= " and the Hindi), then the head changes in HI_HEAD,
+// then the normal render. A pair whose English is no longer on the page fails the build, and so
+// does English text left on the Hindi page (hiLatinCheck), so the two pages cannot drift apart.
+const HI_PAIRS_FILE = path.join(SRC, 'hi', 'home.hi.txt');
+const HI_CSS = [
+  // Devanagari uses the phone's own Hindi font; letter-spacing would pull the joined letters apart
+  ':lang(hi) *{letter-spacing:0!important}',
+  ':lang(hi) h1,:lang(hi) h2,:lang(hi) h3,:lang(hi) .d-l,:lang(hi) .d-m,:lang(hi) .d-xl,:lang(hi) .big,:lang(hi) .caps{line-height:1.22}',
+].join('\n');
+function readHiPairs(file) {
+  const rel = path.relative(ROOT, file);
+  if (!fs.existsSync(file)) {
+    errors.push(`${rel} is missing (the Hindi home page is built from it)`);
+    return [];
+  }
+  const pairs = [];
+  let cur = null;
+  fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((line, i) => {
+    if (!line.trim() || line.startsWith('#')) return;
+    if (line.startsWith('= ')) {
+      if (!cur || cur.hi != null) errors.push(`${rel}:${i + 1}: a "= " line needs an English line above it`);
+      else {
+        cur.hi = line.slice(2);
+        pairs.push(cur);
+      }
+      return;
+    }
+    if (cur && cur.hi == null) errors.push(`${rel}:${cur.line}: English line without its "= " Hindi line`);
+    const m = line.match(/^(raw|js): (.*)$/);
+    cur = { kind: m ? m[1] : 'text', en: m ? m[2] : line, hi: null, line: i + 1 };
+  });
+  if (cur && cur.hi == null) errors.push(`${rel}:${cur.line}: English line without its "= " Hindi line`);
+  return pairs;
+}
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// text: a whole text node, or a whole alt / aria-label / title / content value
+// js:   a quoted string in a script ('…' or "…")
+// raw:  exactly these characters, wherever they are
+function applyHiPairs(src, pairs) {
+  const rel = path.relative(ROOT, HI_PAIRS_FILE);
+  for (const p of pairs) {
+    let n = 0;
+    if (p.kind === 'raw') {
+      n = src.split(p.en).length - 1;
+      src = src.split(p.en).join(p.hi);
+    } else if (p.kind === 'js') {
+      for (const q of ["'", '"']) {
+        n += src.split(q + p.en + q).length - 1;
+        src = src.split(q + p.en + q).join(q + p.hi + q);
+      }
+    } else {
+      const e = reEsc(p.en);
+      src = src.replace(new RegExp(`(>\\s*)${e}(\\s*<)`, 'g'), (_, a, b) => (n++, a + p.hi + b));
+      src = src.replace(new RegExp(`(\\s(?:alt|aria-label|title|content)=")${e}(")`, 'g'), (_, a, b) => (n++, a + p.hi + b));
+    }
+    if (!n) errors.push(`${rel}:${p.line}: "${p.en.slice(0, 70)}" is not on the home page any more; change or remove this pair`);
+  }
+  return src;
+}
+const HI_HEAD = [
+  ['<html lang="en">', '<html lang="hi">'],
+  ['{{seo.home.title}}', '{{seo.hi.title}}'],
+  ['{{seo.home.description}}', '{{seo.hi.description}}'],
+  [`<link rel="canonical" href="${cfg.site.url}/">`, `<link rel="canonical" href="${cfg.site.url}/hi">`],
+  [`<meta property="og:url" content="${cfg.site.url}/">`, `<meta property="og:url" content="${cfg.site.url}/hi">`],
+  ['<meta property="og:locale" content="en_IN">', '<meta property="og:locale" content="hi_IN">\n<meta property="og:locale:alternate" content="en_IN">'],
+  ['{{{org_jsonld}}}', '{{{org_jsonld_hi}}}'],
+  ['</head>', `<style>\n${HI_CSS}\n</style>\n</head>`],
+];
+// Words that may stay in Latin letters on the Hindi page: names, and short forms people say as they are.
+const HI_LATIN_OK = new Set(['Nirmand', 'AI', 'Google', 'Play', 'LLC', 'English', 'TV', 'UPI', 'TMT', 'PDF', 'WC', 'CIN', 'uPVC', 'QC', 'Wi', 'Fi']);
+function hiLatinCheck(html) {
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ');
+  const vals = [...text.matchAll(/>([^<>]+)</g)].map((m) => m[1]);
+  const marks = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ');
+  for (const m of marks.matchAll(/\s(?:alt|aria-label|title)="([^"]*)"/g)) vals.push(m[1]);
+  for (const m of html.matchAll(/<(?:title)>([^<]*)<|<meta (?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)" content="([^"]*)"/g)) vals.push(m[1] || m[2]);
+  // the company's registered details stay exactly as registered
+  const keep = [cfg.company.legal_name, ctx.company.office_full, ctx.company.location, `${cfg.company.office?.city}, ${cfg.company.office?.state}`, cfg.company.cin, cfg.company.email, cfg.company.phone]
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  const bad = new Set();
+  for (let v of vals) {
+    v = v.replace(/&amp;/g, '&');
+    for (const k of keep) v = v.split(k).join(' ');
+    for (const w of v.match(/[A-Za-z][A-Za-z'’-]*[A-Za-z]/g) || []) if (!HI_LATIN_OK.has(w)) bad.add(w);
+  }
+  if (bad.size) errors.push(`hi: English words on the Hindi page: ${[...bad].slice(0, 40).join(', ')}${bad.size > 40 ? ` … (${bad.size})` : ''}. Add a pair in src/hi/home.hi.txt`);
+}
+{
+  const pairs = readHiPairs(HI_PAIRS_FILE);
+  let src = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
+  src = src.replace(/<!--include ([\w-]+)-->/g, (m, n) => partials.get(n) ?? m);
+  src = src.replace(/<!--if seo\.(\w+)_verification-->[\s\S]*?<!--\/if seo\.\1_verification-->\n?/g, '');
+  src = applyHiPairs(src, pairs);
+  for (const [from, to] of HI_HEAD) {
+    if (!src.includes(from)) errors.push(`hi: "${from}" is not in src/index.html; update HI_HEAD in scripts/build.mjs`);
+    src = src.split(from).join(to);
+  }
+  if (pairs.length) {
+    const html = render(src, ctx, 'hi (src/index.html + src/hi/home.hi.txt)');
+    hiLatinCheck(html);
+    pages.push({ slug: 'hi', file: 'hi.html', html, meta: { sitemap: true, priority: '0.9' } });
+  }
+}
+
 // ?app=1 pages: the app opens privacy, terms, help and the pages they link to as content only
 // (no header, no footer, no way to pricing or checkout). The list lives in ONE place, the
 // vercel.json redirect that sends /<slug>?app=1 to /in-app/<slug>; this build makes those copies.
@@ -436,12 +590,18 @@ for (const p of pages) {
 
 // -------------------------------------------------------- generated files
 const indexable = pages.filter((p) => p.meta.sitemap);
+// The home page in two languages: each lists both, and English is the default.
+const LANG_ALTS = [['', 'en-IN'], ['hi', 'hi-IN']];
+const altLinks = (slug) =>
+  LANG_ALTS.some(([s]) => s === slug)
+    ? [...LANG_ALTS.map(([s, l]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${cfg.site.url}/${s}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${cfg.site.url}/"/>`].join('')
+    : '';
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexable
     .map(
       (p) =>
-        `  <url><loc>${cfg.site.url}/${p.slug}</loc><lastmod>${ctx.build.date}</lastmod><priority>${p.meta.priority || '0.5'}</priority></url>`,
+        `  <url><loc>${cfg.site.url}/${p.slug}</loc><lastmod>${ctx.build.date}</lastmod><priority>${p.meta.priority || '0.5'}</priority>${altLinks(p.slug)}</url>`,
     )
     .join('\n')}\n</urlset>\n`,
 );
@@ -532,6 +692,29 @@ for (const p of pages) {
   }
   for (const m of text.matchAll(/\ssrcset="([^"]*)"/g)) {
     for (const part of m[1].split(',')) checkLink(part.trim().split(/\s+/)[0], p, name);
+  }
+}
+
+// Search results: every indexable page has its own title and description (a copy is a build error),
+// every image has an alt attribute (alt="" for decoration), and titles stay short enough to show.
+const seenHead = { title: new Map(), description: new Map() };
+for (const p of pages.filter((x) => x.meta.sitemap)) {
+  const name = p.slug || 'index';
+  const head = {
+    title: (p.html.match(/<title>([^<]*)<\/title>/) || [])[1],
+    description: (p.html.match(/<meta name="description" content="([^"]*)"/) || [])[1],
+  };
+  for (const k of ['title', 'description']) {
+    if (!head[k]) continue;
+    const other = seenHead[k].get(head[k]);
+    if (other) errors.push(`${name}: same ${k} as ${other} ("${head[k]}"); every page needs its own`);
+    else seenHead[k].set(head[k], name);
+  }
+  if (head.title && [...head.title.replace(/&amp;/g, '&')].length > 70) warnings.push(`${name}: title is ${[...head.title].length} characters; Google shows about 60`);
+}
+for (const p of pages) {
+  for (const m of visible(p.html).matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt="/.test(m[0])) errors.push(`${p.slug || 'index'}: <img> without alt (${m[0].slice(0, 80)}…); use alt="" for a decorative image`);
   }
 }
 

@@ -24,7 +24,8 @@
     "email": "ops@nirmand.com",
     "phone": "+91 96699 29990",
     "whatsapp": "",
-    "hours": "Monday to Saturday, 10:00 am to 6:00 pm IST"
+    "hours": "Monday to Saturday, 10:00 am to 6:00 pm IST",
+    "hours_hi": "सोमवार से शनिवार, सुबह 10 बजे से शाम 6 बजे तक"
   },
 
   "grievance_officer": {
@@ -37,7 +38,23 @@
     "linkedin": "",
     "youtube": "",
     "x": "",
+    "facebook": "",
+    "google_business": "",
     "news_instagram_indore": "https://www.instagram.com/nirmandnews.indore/"
+  },
+
+  "seo": {
+    "_readme": "Search engines. home is the title and description of the English home page (and its og/twitter tags). Verification codes are optional (DNS verification works too): paste only the code from the content=\"...\" part; empty = no tag.",
+    "home": {
+      "title": "Nirmand: Home Building App for Indian Families",
+      "description": "Plan your home with your family, see real products in your own room with AI, and keep site, contractor and payments in one place. Free on Google Play."
+    },
+    "hi": {
+      "title": "Nirmand (निर्मांड): घर बनाने का ऐप",
+      "description": "घर की प्लानिंग परिवार के साथ करें, असली प्रोडक्ट AI से अपने ही कमरे में देखें, और साइट, ठेकेदार और पैसे का हिसाब एक जगह रखें। Google Play पर फ़्री।"
+    },
+    "google_site_verification": "",
+    "bing_site_verification": ""
   },
 
   "app": {
@@ -62,9 +79,9 @@
 
   "pricing": {
     "packs": [
-      { "id": "entry", "name": "Entry", "bricks": 60, "price": 999, "tag": "Starter" },
-      { "id": "serious", "name": "Serious", "bricks": 180, "price": 2499, "tag": "" },
-      { "id": "power", "name": "Power", "bricks": 400, "price": 4999, "tag": "Best value" }
+      { "id": "entry", "name": "Entry", "name_hi": "एंट्री", "bricks": 60, "price": 999, "tag": "Starter", "tag_hi": "शुरुआत" },
+      { "id": "serious", "name": "Serious", "name_hi": "सीरियस", "bricks": 180, "price": 2499, "tag": "", "tag_hi": "" },
+      { "id": "power", "name": "Power", "name_hi": "पावर", "bricks": 400, "price": 4999, "tag": "Best value", "tag_hi": "सबसे किफ़ायती" }
     ],
     "pro": { "price": 2600, "days": 365, "bonus_bricks": 10, "family": 25 },
     "free": { "projects": 1, "family": 5, "per_module": 15, "first_project_bricks": 5 },

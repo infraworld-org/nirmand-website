@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nirmand · Your home, build together.</title>
-<meta name="description" content="See your home before you build it. Nirmand is one app where your family, architect and contractor plan, preview and build your home together: {{catalogue.products}} real products, AI previews on your own walls, site management and accounts.">
+<title>{{seo.home.title}}</title>
+<meta name="description" content="{{seo.home.description}}">
+<!--if seo.google_site_verification--><meta name="google-site-verification" content="{{seo.google_site_verification}}"><!--/if seo.google_site_verification-->
+<!--if seo.bing_site_verification--><meta name="msvalidate.01" content="{{seo.bing_site_verification}}"><!--/if seo.bing_site_verification-->
 <meta name="theme-color" content="#0C1429">
 <link rel="canonical" href="https://nirmand.com/">
 <link rel="manifest" href="/site.webmanifest">
@@ -13,11 +15,17 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nirmand">
-<meta property="og:title" content="Nirmand · Your home, build together.">
-<meta property="og:description" content="Nirmand is one app where your family, architect and contractor plan, preview and build your home together. {{catalogue.products}} real products, AI previews on your own walls, site management and accounts.">
+<meta property="og:title" content="{{seo.home.title}}">
+<meta property="og:description" content="{{seo.home.description}}">
 <meta property="og:url" content="https://nirmand.com/">
 <meta property="og:image" content="https://nirmand.com/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{seo.home.title}}">
+<meta name="twitter:description" content="{{seo.home.description}}">
+<meta name="twitter:image" content="https://nirmand.com/assets/img/og-image.png">
+<link rel="alternate" hreflang="en-IN" href="https://nirmand.com/">
+<link rel="alternate" hreflang="hi-IN" href="https://nirmand.com/hi">
+<link rel="alternate" hreflang="x-default" href="https://nirmand.com/">
 <script type="application/ld+json">{{{org_jsonld}}}</script>
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/fonts.css">
 <style>
@@ -1720,6 +1728,7 @@ html{background:#071029}
   <ul class="hdr-links" aria-label="Sections"><li><a href="#reels" data-jump>Reels</a></li><li><a href="#preview" data-jump>AI preview</a></li><li><a href="#catalogue" data-jump>Catalogue</a></li><li><a href="#family" data-jump>Family</a></li><li><a href="#family" data-jump>Experts</a></li><li><a href="/pricing">Pricing</a></li></ul>
   <nav class="hdr-r" aria-label="Site">
     <button class="hdr-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="The chapters"><span class="t2">The </span><span class="t4">chapters </span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    <a class="hdr-btn hdr-lang" href="/hi" lang="hi" hreflang="hi-IN">हिन्दी</a>
     <a class="hdr-btn" href="{{app.play.nav}}" rel="noopener">Get the app <span class="arr" aria-hidden="true">↗</span></a>
   </nav>
 </header>
@@ -1787,7 +1796,7 @@ html{background:#071029}
     <div class="open-bg" aria-hidden="true"></div>
     <div class="open-grid">
       <div class="open-copy">
-        <div class="kick"><span class="lbl-s">01</span><span class="rule"></span><p class="lbl-s">Nirmand · The app for building your home</p></div>
+        <div class="kick"><span class="lbl-s">01</span><span class="rule"></span><p class="lbl-s">Nirmand · Home building app for Indian families</p></div>
         <h1>Plan, choose, preview and build your home — <em>all in one app.</em></h1>
         <p class="lede">From the first plan to the last bill. Create the project for your home, flat, office or shop; choose real products room by room; see them on a photo of your own room with AI; decide with your family; and run the site with your architect and contractor, every rupee on record.</p>
         <div class="cta-row"><a class="gp" href="{{app.play.hero}}" rel="noopener"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a><button type="button" class="pill-ghost" data-walkthrough><i aria-hidden="true">▶</i>Watch the walkthrough</button></div>
@@ -1839,9 +1848,9 @@ html{background:#071029}
   <!-- 02 · THE HOUSE: walk up to the door, it opens, step into the living room -->
   <section class="house" id="house" data-tone="dark" data-ch="2" aria-label="The house">
     <div class="stage" id="hsStage">
-      <div class="photo"><div class="photo-bg"></div><div class="hs-photo" id="hsPhoto"><img class="photo-img" id="hsImg" src="assets/img/house.webp" alt="The finished home: a two-storey house with a charcoal fascia, stone-clad upper box with a metal screen, green wall, glass railings and a paved drive" width="1472" height="1826"></div></div>
+      <div class="photo"><div class="photo-bg"></div><div class="hs-photo" id="hsPhoto"><img class="photo-img" id="hsImg" src="assets/img/house.webp" alt="The finished home: a two-storey house with a charcoal fascia, stone-clad upper box with a metal screen, green wall, glass railings and a paved drive" width="1472" height="1826" fetchpriority="low" decoding="async"></div></div>
       <div class="hs-shade" id="hsShade"></div>
-      <div class="hs-room" id="hsRoom"><div class="hs-room-in" id="hsRoomIn"><div class="hs-room-bg"></div><img id="hsRoomImg" src="assets/img/living-marble.webp" alt="The living room, finished: marble floor, wood panels, cove ceiling and a chandelier" width="1410" height="2185" loading="eager"></div></div>
+      <div class="hs-room" id="hsRoom"><div class="hs-room-in" id="hsRoomIn"><div class="hs-room-bg"></div><img id="hsRoomImg" src="assets/img/living-marble.webp" alt="The living room, finished: marble floor, wood panels, cove ceiling and a chandelier" width="1410" height="2185" loading="eager" fetchpriority="low" decoding="async"></div></div>
       <div class="hs-leafwrap" id="hsLeafWrap" aria-hidden="true"><div class="hs-leaf" id="hsLeaf"><i></i></div></div>
       <div class="hs-cap" id="hsCap"><div class="row"><span class="rule"></span><p class="lbl">02 · The house</p></div><h2 class="caps d-l">The finished home</h2><p class="lbl-s">Illustration · a G+1 home</p></div>
       <div class="h-hint" id="hsHint"><p class="lbl-s">Scroll to step inside</p><i></i></div>
@@ -2219,7 +2228,7 @@ html{background:#071029}
       <p class="lead">Planning, browsing, shortlisting and your records are free. You pay for two things only, and both are for one project: <b>Bricks</b> for AI previews, and <b>Pro</b> to lift the Free-plan limits for {{pricing.pro.days}} days. No subscriptions, no auto-renewal.</p>
     </div>
 <!--include pricing-plans-->
-    <p class="pr-more"><a href="/pricing">All plan details, how paying works and FAQs <span aria-hidden="true">→</span></a></p>
+    <p class="pr-more"><a href="/pricing">All plan details, how buying works and FAQs <span aria-hidden="true">→</span></a></p>
   </div>
 </section></div>
 
