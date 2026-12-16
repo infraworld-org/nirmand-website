@@ -21,7 +21,7 @@
 
 <h2>Who we are</h2>
 <p>Nirmand India Private Limited (“Nirmand”, “we”, “us”) makes the Nirmand app and runs nirmand.com. For the personal data described in this policy, we are the Data Fiduciary under India's Digital Personal Data Protection Act, 2023.<!--if company.office_full--> Our registered office is at {{company.office_full}}.<!--/if company.office_full--><!--if !company.office_full--> We are based in {{company.location}}.<!--/if !company.office_full--><!--if company.cin--> CIN: {{company.cin}}.<!--/if company.cin--></p>
-<p>This policy covers the Nirmand app on Android and iPhone, the website nirmand.com and our checkout pages. Our pages on social networks such as Instagram are also governed by those networks' own policies.</p>
+<p>This policy covers the Nirmand app for Android and the website nirmand.com. Our pages on social networks such as Instagram are also governed by those networks' own policies.</p>
 
 <h2>What we collect</h2>
 <h3>Your account</h3>
@@ -46,13 +46,19 @@
   <li>The AI previews and Final Look images created from them.</li>
 </ul>
 <h3>Payments</h3>
+<p>Bricks and Pro are bought in the Nirmand app for Android, through Google Play.</p>
 <ul>
-  <li>What you bought, for which project, the amount, the date, and the Razorpay order and payment IDs.</li>
-  <li>Razorpay collects your payment details (card, UPI, net banking or wallet) directly. We never see your card number, CVV, UPI PIN or banking password.</li>
+  <li>For every purchase: what you bought, for which project, the amount and the date.</li>
+  <li>The Google Play order ID (it starts with “GPA.”), and the purchase token that Google Play gives the app for that purchase.</li>
+  <li>Whether the purchase is pending, completed, cancelled or refunded. If Google Play refunds or reverses a purchase, we also keep when that happened and Google Play's codes for who started it, why, and what kind of refund it was.</li>
+  <li>To match a Google Play purchase to your account and project, the app gives Google Play a one-way code made from your Nirmand account, and a random ID for that purchase. Neither is your name, phone number or email. We keep that code, with which project and product the purchase was for.</li>
+  <li>Google Play collects your payment details directly, and Google handles them under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. We never see your card number, UPI PIN or banking password, and we keep no card, UPI or bank details.</li>
+  <li>A security log of unusual purchase activity: a Google Play purchase reported from a different Nirmand account than the one that started it, many purchase attempts in a short time, repeated refunds, and test purchases from accounts that are not allowed to make them. It records the type of event, the account and project, and a few details such as the product. It never includes purchase tokens, email addresses or phone numbers.</li>
+  <li>Purchases made earlier on our website were paid through Razorpay. For those we keep the Razorpay order and payment IDs, and any refund for them goes back through Razorpay.</li>
 </ul>
 <h3>Search and voice search</h3>
 <p>When you search for products in the app, what you type, or the text of what you say, is sent to our servers to find matching results. We do not keep a history of your searches. Like any request to our servers, a search can appear in our technical logs and in crash reports.</p>
-<p>If you use voice search, your phone's own speech service (from Google on Android, from Apple on iPhone) turns your voice into text. Nirmand receives only the text.</p>
+<p>If you use voice search, your phone's own speech service (from Google on Android) turns your voice into text. Nirmand receives only the text.</p>
 <h3>Device and usage</h3>
 <ul>
   <li>App version, device model, operating system, language and a push-notification token.</li>
@@ -68,7 +74,7 @@
 <h3>When you contact us</h3>
 <p>Messages you send us by email, phone or WhatsApp, and the details you share in them.</p>
 <h3>On nirmand.com</h3>
-<p>The website does not use advertising or tracking cookies and does not run analytics. Our hosting provider keeps short-lived technical logs, such as IP addresses, to keep the site secure. The homepage stores a small marker in your browser for the session so that the opening animation plays only once. Our checkout pages use your browser's storage to keep you signed in, and Razorpay's payment window may set its own cookies.</p>
+<p>The website does not use advertising or tracking cookies and does not run analytics. Our hosting provider keeps short-lived technical logs, such as IP addresses, to keep the site secure. The homepage stores a small marker in your browser for the session so that the opening animation plays only once. You cannot buy anything on the website.</p>
 
 <h2>Why we use it</h2>
 <div class="tbl-wrap"><table class="tbl">
@@ -79,7 +85,7 @@
     <tr><td>Create AI previews and Final Look images</td><td>Room photos, the products you choose</td></tr>
     <tr><td>Show products, prices and shops for your city</td><td>City or location</td></tr>
     <tr><td>Personalise the products and promotions we show you, including sponsored promotions from brands, improve our catalogue, and understand which products and brands people look at</td><td>Products and promotions you view or tap, the space and surface, your city</td></tr>
-    <tr><td>Take payments, add Bricks or Pro to the right project, fix failed payments, and keep accounts as the law requires</td><td>Payment records</td></tr>
+    <tr><td>Take payments, add Bricks or Pro to the right project, fix failed payments, handle refunds, stop payment fraud, and keep accounts as the law requires</td><td>Payment records, the purchase security log</td></tr>
     <tr><td>Send messages you would expect: OTPs, “your preview is ready”, a family member's reply, payment confirmations</td><td>Mobile number, push-notification token, email</td></tr>
     <tr><td>Send updates and city news on WhatsApp, only if you agree</td><td>Mobile number</td></tr>
     <tr><td>Fix crashes and improve the app</td><td>Crash reports, device data</td></tr>
@@ -106,7 +112,8 @@
     <tr><td>Google</td><td>Google sign-in, Gemini AI for previews and room understanding, company email</td><td>Your Google account details, room photos and product images, emails you send us</td></tr>
     <tr><td>OpenAI</td><td>AI image generation for previews</td><td>Room photos and product images</td></tr>
     <tr><td>fal.ai</td><td>Running AI models that find walls, floors and other surfaces in room photos, and create previews</td><td>Room photos and product images</td></tr>
-    <tr><td>Razorpay</td><td>Payments</td><td>Order and payment details</td></tr>
+    <tr><td>Google Play</td><td>Payments for Bricks and Pro bought in the Nirmand app for Android</td><td>Order and payment details, the one-way code for your account</td></tr>
+    <tr><td>Razorpay</td><td>Payments for earlier purchases on our website</td><td>Order and payment details</td></tr>
     <tr><td>SMS and messaging providers</td><td>Sending OTPs and messages</td><td>Mobile number, message content</td></tr>
     <tr><td>Sentry</td><td>Crash reports</td><td>Device data, crash details</td></tr>
     <tr><td>Expo</td><td>App updates and push notifications</td><td>Push-notification token, device data</td></tr>
@@ -151,7 +158,7 @@
   </tbody>
 </table></div>
 <h3 id="when-you-delete-your-account">When you delete your account</h3>
-<p>When you delete your account, it is deleted 7 days after you ask, and you can cancel by signing in during those 7 days. We then delete your profile, your sign-in, your personal My Home records and your notifications. Projects you own are closed and everything inside them is deleted — the address, room photos, AI previews, documents, rates, shortlists, site records and messages, including what other people added there. In other people's projects, we delete the AI previews, shortlist entries and custom items that only you could see; what you shared with others there stays, shown as “Deleted user”, so their records stay correct. Photos and files are deleted from our servers within a few days. We keep: payment records, receipts and credit notes, for as long as the law requires; an empty record of each closed project and AI preview, without its name, address or image, alongside those payment records; a one-way code made from your email and phone, to stop misuse of free Bricks; the security log of your past sign-ins; the record that you accepted our Terms and Privacy Policy; records of sign-in codes sent by text (last 4 digits only) for up to 90 days; reports about content, as a safety record; and records of which products and promotions were viewed or tapped, and in which city, without your name, for up to 365 days.</p>
+<p>When you delete your account, it is deleted 7 days after you ask, and you can cancel by signing in during those 7 days. We then delete your profile, your sign-in, your personal My Home records and your notifications. Projects you own are closed and everything inside them is deleted — the address, room photos, AI previews, documents, rates, shortlists, site records and messages, including what other people added there. In other people's projects, we delete the AI previews, shortlist entries and custom items that only you could see; what you shared with others there stays, shown as “Deleted user”, so their records stay correct. Photos and files are deleted from our servers within a few days. We keep: payment records, receipts and credit notes, for as long as the law requires, including the Google Play purchase records and the purchase security log described above; an empty record of each closed project and AI preview, without its name, address or image, alongside those payment records; a one-way code made from your email and phone, to stop misuse of free Bricks; the security log of your past sign-ins; the record that you accepted our Terms and Privacy Policy; records of sign-in codes sent by text (last 4 digits only) for up to 90 days; reports about content, as a safety record; and records of which products and promotions were viewed or tapped, and in which city, without your name, for up to 365 days.</p>
 <p>How to ask, and the full list: <a href="/delete-account">Delete account &amp; data</a>.</p>
 
 <h2 id="your-rights">Your rights</h2>
