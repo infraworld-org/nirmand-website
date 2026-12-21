@@ -2,7 +2,8 @@
 
 nirmand.com par Android App Link ki file: `https://nirmand.com/.well-known/assetlinks.json`. Iske baad
 `nirmand.com/d/…` aur `nirmand.com/n/…` link, phone me Nirmand app ho to, seedha app kholte hain
-(APP-NEWS-01, app PR #202 ka N2). Merge aur production deploy founder ka GO. **Merge ke baad wala saboot abhi NOT RUN** (neeche §4).
+(APP-NEWS-01, app PR #202 ka N2). Isi PR me (founder, 21-Dec): privacy policy me naya "News" section + "Last updated"
+21 December 2026 (§6). Merge aur production deploy founder ka GO. **Merge ke baad wala saboot abhi NOT RUN** (neeche §4).
 
 ## 1. Kya badla (3 file, commit `270261e`)
 
@@ -73,3 +74,32 @@ Teeno ka output yahan chipkaana hai, tab ye lane band.
 - Phone par naap (1.4.0 install hone ke baad): `adb shell pm get-app-links com.nirmand.app` → `nirmand.com: verified`.
   Atka ho to `adb shell pm verify-app-links --re-verify com.nirmand.app`.
 - Signing key badle (naya upload key, naya EAS key): pehle app repo ki file badlo, phir yahi file dobara hu-ba-hu copy karo.
+
+## 6. Privacy policy: "News" section (founder 21-Dec, isi PR me)
+
+| Jagah | Kya |
+|---|---|
+| `src/pages/privacy.html:136-137` | Naya `<h2 id="news">News</h2>` + founder ka text shabd-ba-shabd ek `<p>` me. "AI previews and your photos" ke baad, "Where your data is stored" se pehle (dono feature-wale section saath). |
+| `site.config.json:8` | `site.policies_updated` 2026-12-03 → 2026-12-21. Ye EK tareekh har policy panne par jaati hai (README "Policy text" niyam), isliye terms / refund / baaki par bhi "21 December 2026". |
+
+Build ka saboot (`node scripts/build.mjs`, exit 0, 29 panne):
+- `public/privacy.html` aur `public/in-app/privacy.html` (`?app=1` copy) dono me text hu-ba-hu (node `includes` check = true), kram
+  `AI previews… (183) → News (191) → Where your data is stored (194)`, "On this page" suchi me bhi `#news`.
+- 18 policy panne (normal + in-app) "Last updated: 21 December 2026".
+- Short version, "How long we keep it" table, "When you delete your account" aur delete-account panna nahi chhue (sirf maanga gaya section).
+
+### 🔴 Founder ka faisla: app ka `POLICY_VERSION`
+
+- App `app_config.POLICY_VERSION` (live DB value) naye consent ke record me jaata hai aur niyam hai ki ye live panne ki
+  "Last updated" ke barabar rahe (app `supabase/migrations/20261024090000_auth_session_consent.sql:12-16`). Merge ke baad panna
+  "21 December 2026" dikhayega, isliye **`POLICY_VERSION` ko `2026-12-21` karna pad sakta hai**, aur usi din app red-team ki
+  `EXPECTED_PAGE_DATE` (app `scripts/redteam-auth02.js:46-47`, aaj `'Last updated: 26 November 2026'`). **Faisla founder ka; maine app / DB me kuch nahi badla.**
+- Dhyaan: app repo me aakhri likhi value 26 Nov hai, par website `main` pehle se 3 Dec dikhata hai (WEB-DELETE-TRUTH-01). Live
+  value maine NAHI naapi (repo ≠ DB). Dekhne ki SQL: app `docs/handoff/run-sydney-13nov/07-policy-2-now.sql:3`.
+- Privacy page khud vaada karta hai (`src/pages/privacy.html` "Changes to this policy"): "If a change is significant, we will tell you
+  in the app or by email before it applies to you." News naya data-prakaar hai: ise "significant" maana jaaye ya nahi, ye bhi founder ka faisla.
+
+### Doosre khule PR se takraav
+
+PR #12 (WEBSITE-POLICY-02, DRAFT) bhi `site.config.json:8` badalta hai (→ `2026-12-16`) aur `privacy.html` ke kai hisse. Jo PR baad me
+merge ho usme `policies_updated` par conflict aa sakta hai: tab **baad wali tareekh** rakho (aur `POLICY_VERSION` usi tareekh par).
