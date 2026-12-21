@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nirmand.app",
+      "sha256_cert_fingerprints": [
+        "5B:BE:7E:B3:87:D8:0A:36:3C:88:10:AC:D3:36:D1:42:14:25:41:76:5B:C4:8F:18:85:01:83:C5:54:7C:1E:EE",
+        "B7:9D:FA:DB:0B:B7:3C:52:14:AB:78:E9:C2:03:B5:3A:37:E5:80:78:0B:63:45:F7:F6:76:12:57:1D:EF:78:DE",
+        "3B:BF:35:09:F9:CD:21:72:C5:F3:46:86:2E:51:9F:6B:F5:39:48:52:AB:4E:5A:F0:4B:D3:89:17:A0:1F:E2:12"
+      ]
+    }
+  }
+]
