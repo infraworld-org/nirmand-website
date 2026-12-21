@@ -651,6 +651,22 @@ for (const icon of JSON.parse(fs.readFileSync(path.join(OUT, 'site.webmanifest')
   if (!files.has(icon.src)) errors.push(`site.webmanifest: missing icon ${icon.src}`);
 }
 
+// Android App Links: with this file, nirmand.com/d/… and /n/… open the Nirmand app on phones that
+// have it. It comes from static/, copied unchanged from the app repo (public/.well-known/assetlinks.json).
+// If it is missing or does not parse, Android silently stops opening the app, so the build fails instead.
+if (!files.has('/.well-known/assetlinks.json')) {
+  errors.push('.well-known/assetlinks.json: missing (copy it unchanged from the app repo into static/.well-known/)');
+} else {
+  try {
+    const statements = JSON.parse(fs.readFileSync(path.join(OUT, '.well-known', 'assetlinks.json'), 'utf8'));
+    if (!Array.isArray(statements) || !statements.some((s) => s?.target?.package_name === 'com.nirmand.app')) {
+      errors.push('.well-known/assetlinks.json: no statement for com.nirmand.app');
+    }
+  } catch (e) {
+    errors.push(`.well-known/assetlinks.json: does not parse (${e.message})`);
+  }
+}
+
 const idsByPage = new Map();
 for (const p of pages) {
   const ids = new Set([...p.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));

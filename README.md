@@ -16,7 +16,7 @@ src/layout.html       the shell for every content page (header, title band, foot
 src/pages/*.html      one file per content page: about, contact, privacy, terms, …
 src/partials/         pieces shared by several pages: footer, pricing plans
 assets/               images, fonts, css, video
-static/               files served from the site root (favicon.ico)
+static/               files served from the site root (favicon.ico, .well-known/assetlinks.json)
 scripts/build.mjs     turns all of the above into public/ (no dependencies, Node 18+)
 vercel.json           build settings, clean URLs, redirects, security headers
 proxy.ts              the /buy redirect, run at the edge (Vercel Routing Middleware)
@@ -71,6 +71,15 @@ The badge is Google's official artwork, `assets/img/google-play-badge.png`, unch
 Short links in `vercel.json`: `/download/android` (WhatsApp, SMS, `utm_medium=short_link`) and `/d/<city>` (Nirmand News,
 `utm_source=instagram`, `utm_medium=news_page`, `utm_campaign=<city>`). The build fails if either
 stops pointing at `app.android_url`.
+
+**Android App Links:** `static/.well-known/assetlinks.json` is served at
+`https://nirmand.com/.well-known/assetlinks.json`. With it, a `nirmand.com/d/…` or `/n/…` link opens the Nirmand
+app on a phone that has it; without the app, `/d/<city>` still goes to Google Play as above. The file is a copy of
+the app repo's `public/.well-known/assetlinks.json` (pay.nirmand.com serves the same one): when the app's signing
+keys change, copy it again unchanged, never edit the fingerprints here. The build fails if it is missing or does
+not parse. Google's check:
+`https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://nirmand.com&relation=delegate_permission/common.handle_all_urls`.
+nirmand.com must answer this file itself: a redirect (to www or anywhere else) breaks App Links.
 
 ## Template syntax
 
