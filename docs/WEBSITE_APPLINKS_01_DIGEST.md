@@ -101,5 +101,6 @@ Build ka saboot (`node scripts/build.mjs`, exit 0, 29 panne):
 
 ### Doosre khule PR se takraav
 
-PR #12 (WEBSITE-POLICY-02, DRAFT) bhi `site.config.json:8` badalta hai (→ `2026-12-16`) aur `privacy.html` ke kai hisse. Jo PR baad me
-merge ho usme `policies_updated` par conflict aa sakta hai: tab **baad wali tareekh** rakho (aur `POLICY_VERSION` usi tareekh par).
+PR #12 (WEBSITE-POLICY-02, DRAFT, head `a03887b`) bhi `site.config.json:8` badalta hai (→ `2026-12-16`) aur `privacy.html` ke kai hisse.
+Trial merge (`git merge-tree --write-tree` is branch `5ee7ccb` × `a03887b`): **CONFLICT sirf `site.config.json`**; `privacy.html`
+apne aap jud jaata hai. Jo PR baad me merge ho usme conflict par **baad wali tareekh** rakho (aur `POLICY_VERSION` usi tareekh par).
